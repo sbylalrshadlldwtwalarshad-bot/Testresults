@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>النتائج النهائية لمسابقة شروط النهضة — جامعة حمص</title>
+  <!-- Google Fonts: Cairo & Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#0B3B36',
+            emeraldMid: '#0F5147',
+            goldAntique: '#C9A24B',
+            goldLight: '#DFBA69',
+            ivoryWarm: '#FAF8F3',
+            sandBorder: '#E8E1D3',
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            amiri: ['Amiri', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- SheetJS (xlsx) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #FAF8F3;
+      color: #1F2937;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .font-amiri { font-family: 'Amiri', serif; }
+    .bg-pattern {
+      background-image: radial-gradient(rgba(201, 162, 75, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #0B3B36 0%, #0F5147 60%, #146356 100%);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #C9A24B 0%, #DFBA69 100%);
+    }
+    .tab-fade {
+      animation: fadeSlide 0.28s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 9px;
+      height: 14px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FAF8F3; }
+    ::-webkit-scrollbar-thumb { background: #C9A24B88; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C9A24B; }
+
+    /* Print styling for official result certificate */
+    @media print {
+      body { background: #FFFFFF !important; }
+      .no-print, header, footer, #announcementBanner, #toastContainer, .modal-overlay {
+        display: none !important;
+      }
+      main { padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
+      #resultCardContainer {
+        display: block !important;
+        box-shadow: none !important;
+        border: 2px solid #0B3B36 !important;
+        border-radius: 12px !important;
+        padding: 24px !important;
+        margin: 0 !important;
+        page-break-inside: avoid;
+      }
+      .print-only-header { display: block !important; }
+    }
+  </style>
+</head>
+<body class="bg-ivoryWarm min-h-screen flex flex-col">
+
+  <!-- Sticky Top Navbar -->
+  <header class="sticky top-0 z-40 hero-gradient text-white shadow-lg border-b border-goldAntique/40 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        <!-- Brand Emblem & Title -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('portal')">
+          <div class="w-11 h-11 rounded-xl bg-white/10 border border-goldAntique/50 flex items-center justify-center shadow-inner shrink-0">
+            <!-- Open Book + Crescent/Star SVG -->
+            <svg viewBox="0 0 48 48" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 16C19.5 13 13 12 7 13.5V35.5C13 34 19.5 35 24 38C28.5 35 35 34 41 35.5V13.5C35 12 28.5 13 24 16Z" stroke="#DFBA69" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M24 16V38" stroke="#DFBA69" stroke-width="2" stroke-linecap="round"/>
+              <path d="M27.5 6.5C25.5 7 24 8.8 24 11C24 13.5 26 15.5 28.5 15.5C29.8 15.5 30.9 15 31.7 14.1C30.9 14.3 30 14.2 29.2 13.8C27.1 12.8 26.2 10.3 27.2 8.2C27.3 7.6 27.4 7 27.5 6.5Z" fill="#DFBA69"/>
+              <circle cx="20" cy="8.5" r="1.4" fill="#FAF8F3"/>
+            </svg>
+          </div>
+          <div>
+            <h1 id="navTitle" class="font-amiri text-xl sm:text-2xl font-bold leading-tight text-white">مسابقة شروط النهضة</h1>
+            <p id="navSubtitle" class="text-xs text-goldLight/90 font-medium">بوابة النتائج الرسمية — جامعة حمص</p>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex items-center gap-1 sm:gap-2 bg-black/20 p-1 rounded-xl border border-white/10 w-full sm:w-auto justify-center">
+          <button id="tabBtn-portal" onclick="switchTab('portal')" class="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-goldAntique text-emeraldDeep shadow">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+            <span>الاستعلام عن النتيجة</span>
+          </button>
+          <button id="tabBtn-stats" onclick="switchTab('stats')" class="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-white/85 hover:text-white hover:bg-white/10">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            <span>الإحصائيات ولوحة الشرف</span>
+          </button>
+          <button id="tabBtn-admin" onclick="switchTab('admin')" class="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-white/85 hover:text-white hover:bg-white/10">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <span>بوابة الإدارة</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Optional Announcement Banner -->
+  <div id="announcementBanner" class="hidden bg-amber-50 border-b border-goldAntique/40 text-emeraldDeep no-print">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-center gap-2 text-sm font-semibold">
+      <svg class="w-5 h-5 text-goldAntique shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
+      <span id="announcementText"></span>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full">
+
+    <!-- ==================== TAB 1: PARTICIPANT PORTAL ==================== -->
+    <section id="tab-portal" class="tab-fade bg-pattern">
+      <!-- Hero Banner -->
+      <div class="hero-gradient text-white py-10 sm:py-14 px-4 border-b-4 border-goldAntique/70 no-print">
+        <div class="max-w-5xl mx-auto text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-goldAntique/40 text-goldLight text-xs sm:text-sm font-semibold mb-4">
+            <span>جامعة حمص</span>
+            <span>•</span>
+            <span>النتائج الرسمية المعتمدة</span>
+          </div>
+          <h2 id="heroTitle" class="font-amiri text-3xl sm:text-5xl font-bold text-white mb-3 leading-snug">النتائج النهائية لمسابقة شروط النهضة</h2>
+          <p class="text-sm sm:text-base text-white/85 max-w-2xl mx-auto mb-8 leading-relaxed">
+            نرحّب بجميع المشاركين في مسابقة شروط النهضة. يمكنك الاستعلام عن نتيجتك الفردية وتفاصيل ترتيبك في كليتك من خلال البحث الذكي بالاسم الكامل أو جزء منه.
+          </p>
+
+          <!-- 4 Compact Live Counters -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto">
+            <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5 sm:p-4">
+              <div id="heroTotalCount" class="text-2xl sm:text-3xl font-extrabold text-goldLight">171</div>
+              <div class="text-xs sm:text-sm text-white/80 mt-0.5">إجمالي المشاركين</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5 sm:p-4">
+              <div id="heroQualifiedCount" class="text-2xl sm:text-3xl font-extrabold text-emerald-300">45</div>
+              <div class="text-xs sm:text-sm text-white/80 mt-0.5">المتأهلون ★</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5 sm:p-4">
+              <div id="heroCollegeCount" class="text-2xl sm:text-3xl font-extrabold text-white">18</div>
+              <div class="text-xs sm:text-sm text-white/80 mt-0.5">الكليات والمعاهد</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5 sm:p-4">
+              <div id="heroTopScore" class="text-2xl sm:text-3xl font-extrabold text-goldLight">100</div>
+              <div class="text-xs sm:text-sm text-white/80 mt-0.5">أعلى درجة</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Centered Smart Search Card -->
+      <div class="max-w-4xl mx-auto px-4 -mt-7 sm:-mt-9 relative z-20 no-print">
+        <div class="bg-white rounded-3xl shadow-xl border border-sandBorder p-5 sm:p-7">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-emeraldDeep/10 text-emeraldDeep flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-base sm:text-lg text-emeraldDeep">البحث الذكي عن النتيجة</h3>
+              <p class="text-xs text-gray-500">يدعم البحث بالعربية والإنجليزية وتجاهل الهمزات والتشكيل والتاء المربوطة</p>
+            </div>
+          </div>
+
+          <form onsubmit="handleSearchSubmit(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <!-- Search Input with Live Suggestions -->
+            <div class="md:col-span-6 relative">
+              <input
+                id="participantSearchInput"
+                type="text"
+                autocomplete="off"
+                placeholder="اكتب اسمك الثلاثي أو جزءاً منه..."
+                oninput="handleLiveSearch()"
+                class="w-full px-4 py-3.5 rounded-2xl border border-sandBorder bg-ivoryWarm/60 focus:bg-white focus:border-emeraldMid focus:ring-2 focus:ring-emeraldMid/20 outline-none text-sm sm:text-base transition"
+              />
+              <!-- Dropdown Suggestions -->
+              <div id="searchSuggestions" class="hidden absolute top-full right-0 left-0 mt-1.5 bg-white border border-sandBorder rounded-2xl shadow-2xl max-h-72 overflow-y-auto z-30 divide-y divide-sandBorder/60"></div>
+            </div>
+
+            <!-- Optional College Filter -->
+            <div class="md:col-span-4">
+              <select id="searchCollegeFilter" onchange="handleLiveSearch()" class="w-full px-4 py-3.5 rounded-2xl border border-sandBorder bg-ivoryWarm/60 focus:bg-white focus:border-emeraldMid focus:ring-2 focus:ring-emeraldMid/20 outline-none text-sm sm:text-base text-gray-700 transition">
+                <option value="">جميع الكليات والمعاهد</option>
+              </select>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="md:col-span-2">
+              <button type="submit" class="w-full h-full py-3.5 px-4 rounded-2xl hero-gradient text-white font-bold text-sm sm:text-base hover:opacity-95 active:scale-[0.98] transition shadow-md flex items-center justify-center gap-1.5">
+                <span>بحث</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Multiple Matches Selector / No Match Message -->
+      <div id="searchMatchesArea" class="max-w-4xl mx-auto px-4 mt-6 no-print hidden"></div>
+
+      <!-- Detailed Personal Result Card -->
+      <div id="resultCardContainer" class="max-w-4xl mx-auto px-4 mt-8 mb-12 hidden"></div>
+
+      <!-- Empty Welcome Guide when no search is active -->
+      <div id="portalEmptyGuide" class="max-w-4xl mx-auto px-4 py-12 text-center no-print">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emeraldDeep/5 border border-sandBorder text-emeraldDeep mb-4">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        </div>
+        <h4 class="font-bold text-lg text-emeraldDeep mb-2">خصوصية نتائج المشاركين</h4>
+        <p class="text-sm text-gray-600 max-w-xl mx-auto leading-relaxed">
+          حفاظاً على خصوصية المشاركين، لا تُعرض القائمة الكاملة في الصفحة الرئيسية. ابحث باسمك أعلاه لعرض بطاقة نتيجتك الرسمية كاملةً مع إمكانية طباعتها أو حفظها بصيغة PDF.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: STATISTICS & HONOR ROLL ==================== -->
+    <section id="tab-stats" class="tab-fade hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="text-center mb-8">
+        <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-emeraldDeep mb-2">الإحصائيات ولوحة شرف المتأهلين</h2>
+        <p class="text-sm text-gray-600">تحليل حي ومباشر لنتائج مسابقة شروط النهضة — جامعة حمص</p>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 mb-8">
+        <div class="bg-white rounded-2xl border border-sandBorder p-4 shadow-sm text-center">
+          <div class="text-xs text-gray-500 font-semibold mb-1">إجمالي المشاركين</div>
+          <div id="kpiTotal" class="text-2xl sm:text-3xl font-extrabold text-emeraldDeep">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-sandBorder p-4 shadow-sm text-center">
+          <div class="text-xs text-gray-500 font-semibold mb-1">المتأهلون ★</div>
+          <div id="kpiQualified" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-sandBorder p-4 shadow-sm text-center">
+          <div class="text-xs text-gray-500 font-semibold mb-1">نسبة الحضور</div>
+          <div id="kpiAttendance" class="text-2xl sm:text-3xl font-extrabold text-goldAntique">0%</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-sandBorder p-4 shadow-sm text-center">
+          <div class="text-xs text-gray-500 font-semibold mb-1">متوسط الدرجات</div>
+          <div id="kpiAvg" class="text-2xl sm:text-3xl font-extrabold text-emeraldMid">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-sandBorder p-4 shadow-sm text-center">
+          <div class="text-xs text-gray-500 font-semibold mb-1">الوسيط</div>
+          <div id="kpiMedian" class="text-2xl sm:text-3xl font-extrabold text-emeraldDeep">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-sandBorder p-4 shadow-sm text-center">
+          <div class="text-xs text-gray-500 font-semibold mb-1">العلامة الكاملة (100)</div>
+          <div id="kpiPerfect" class="text-2xl sm:text-3xl font-extrabold text-goldAntique">0</div>
+        </div>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+        <div class="bg-white rounded-3xl border border-sandBorder p-5 shadow-sm">
+          <h3 class="font-bold text-emeraldDeep mb-4 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-goldAntique"></span>
+            توزيع حالات التأهل
+          </h3>
+          <div class="h-64 relative flex items-center justify-center">
+            <canvas id="chartStatus"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-sandBorder p-5 shadow-sm">
+          <h3 class="font-bold text-emeraldDeep mb-4 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emeraldMid"></span>
+            توزيع شرائح الدرجات
+          </h3>
+          <div class="h-64 relative">
+            <canvas id="chartScores"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-sandBorder p-5 shadow-sm">
+          <h3 class="font-bold text-emeraldDeep mb-4 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emeraldDeep"></span>
+            المشاركون والمتأهلون حسب الكلية / المعهد
+          </h3>
+          <div class="h-80 relative">
+            <canvas id="chartColleges"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-sandBorder p-5 shadow-sm">
+          <h3 class="font-bold text-emeraldDeep mb-4 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+            أسباب الاستبعاد
+          </h3>
+          <div class="h-80 relative">
+            <canvas id="chartExclusions"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Qualified Honor Roll -->
+      <div class="bg-white rounded-3xl border border-sandBorder shadow-sm p-5 sm:p-7">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="font-amiri text-2xl sm:text-3xl font-bold text-emeraldDeep">لوحة شرف المتأهلين ★</h3>
+            <p class="text-xs sm:text-sm text-gray-500 mt-1">قائمة المتأهلين فقط مرتّبين حسب الكلية / المعهد والمركز</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="honorSearchInput" type="text" placeholder="ابحث في لوحة الشرف..." oninput="renderHonorRoll()" class="px-4 py-2.5 rounded-xl border border-sandBorder bg-ivoryWarm/60 focus:bg-white focus:border-emeraldMid outline-none text-sm" />
+            <select id="honorCollegeFilter" onchange="renderHonorRoll()" class="px-4 py-2.5 rounded-xl border border-sandBorder bg-ivoryWarm/60 focus:bg-white focus:border-emeraldMid outline-none text-sm">
+              <option value="">جميع الكليات والمعاهد</option>
+            </select>
+          </div>
+        </div>
+        <div id="honorRollContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ADMIN PORTAL ==================== -->
+    <section id="tab-admin" class="tab-fade hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <!-- Admin Login View -->
+      <div id="adminLoginView" class="max-w-md mx-auto my-8 sm:my-14">
+        <div class="bg-white rounded-3xl shadow-xl border border-sandBorder overflow-hidden">
+          <div class="hero-gradient p-6 text-center text-white border-b-2 border-goldAntique">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-white/10 border border-goldAntique/50 flex items-center justify-center">
+              <svg class="w-7 h-7 text-goldLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <h2 class="font-amiri text-2xl font-bold">بوابة الإدارة</h2>
+            <p class="text-xs text-white/80 mt-1">الدخول مخصص للجنة التنظيمية فقط</p>
+          </div>
+          <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+            <div>
+              <label class="block text-sm font-semibold text-emeraldDeep mb-1.5">اسم المستخدم أو البريد الإلكتروني</label>
+              <input id="adminUserInput" type="text" required autocomplete="username" class="w-full px-4 py-3 rounded-xl border border-sandBorder bg-ivoryWarm/60 focus:bg-white focus:border-emeraldMid outline-none text-sm" placeholder="أدخل اسم المستخدم" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-emeraldDeep mb-1.5">كلمة المرور</label>
+              <div class="relative">
+                <input id="adminPassInput" type="password" required autocomplete="current-password" class="w-full px-4 py-3 rounded-xl border border-sandBorder bg-ivoryWarm/60 focus:bg-white focus:border-emeraldMid outline-none text-sm pl-12" placeholder="أدخل كلمة المرور" />
+                <button type="button" onclick="togglePasswordVisibility('adminPassInput')" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-emeraldDeep" title="إظهار / إخفاء">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                </button>
+              </div>
+            </div>
+            <div id="adminLoginError" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl p-3"></div>
+            <button type="submit" class="w-full py-3 rounded-xl hero-gradient text-white font-bold text-sm hover:opacity-95 transition shadow-md">
+              تسجيل الدخول
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Admin Dashboard View -->
+      <div id="adminDashboardView" class="hidden space-y-6">
+        <!-- Admin Top Bar -->
+        <div class="bg-white rounded-2xl border border-sandBorder p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl hero-gradient text-goldLight flex items-center justify-center font-bold">م</div>
+            <div>
+              <div class="text-sm font-bold text-emeraldDeep flex items-center gap-2">
+                <span>لوحة تحكم الإدارة</span>
+                <span id="syncStatusPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">حفظ محلي</span>
+              </div>
+              <div class="text-xs text-gray-500">المستخدم الحالي: <span id="adminCurrentUser" class="font-semibold">admin</span></div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openRecalculateModal()" class="px-3.5 py-2 rounded-xl bg-amber-50 border border-goldAntique/60 text-emeraldDeep text-xs sm:text-sm font-bold hover:bg-amber-100 transition flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-goldAntique" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span>إعادة احتساب التأهل تلقائياً</span>
+            </button>
+            <button onclick="openParticipantModal(null)" class="px-3.5 py-2 rounded-xl hero-gradient text-white text-xs sm:text-sm font-bold hover:opacity-95 transition flex items-center gap-1.5">
+              <span>+ إضافة مشارك جديد</span>
+            </button>
+            <button onclick="handleAdminLogout()" class="px-3.5 py-2 rounded-xl border border-red-200 bg-red-50 text-red-700 text-xs sm:text-sm font-bold hover:bg-red-100 transition">
+              تسجيل الخروج
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin Sub-Tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-sandBorder pb-3">
+          <button id="adminSubBtn-results" onclick="switchAdminSubTab('results')" class="px-4 py-2 rounded-xl text-sm font-bold bg-emeraldDeep text-white">إدارة النتائج</button>
+          <button id="adminSubBtn-io" onclick="switchAdminSubTab('io')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-sandBorder text-emeraldDeep hover:bg-ivoryWarm">استيراد وتصدير</button>
+          <button id="adminSubBtn-audit" onclick="switchAdminSubTab('audit')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-sandBorder text-emeraldDeep hover:bg-ivoryWarm">سجل التعديلات</button>
+          <button id="adminSubBtn-settings" onclick="switchAdminSubTab('settings')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-sandBorder text-emeraldDeep hover:bg-ivoryWarm">الإعدادات</button>
+        </div>
+
+        <!-- Sub-Tab 1: Results CRUD Table -->
+        <div id="adminSub-results" class="space-y-4">
+          <!-- Admin KPI Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-white rounded-2xl border border-sandBorder p-3.5 flex items-center justify-between">
+              <span class="text-xs text-gray-500 font-semibold">الإجمالي</span>
+              <span id="adminKpiTotal" class="text-xl font-extrabold text-emeraldDeep">0</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-sandBorder p-3.5 flex items-center justify-between">
+              <span class="text-xs text-gray-500 font-semibold">متأهل ★</span>
+              <span id="adminKpiQualified" class="text-xl font-extrabold text-emerald-700">0</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-sandBorder p-3.5 flex items-center justify-between">
+              <span class="text-xs text-gray-500 font-semibold">غير متأهل (ترتيب)</span>
+              <span id="adminKpiWaitlist" class="text-xl font-extrabold text-amber-700">0</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-sandBorder p-3.5 flex items-center justify-between">
+              <span class="text-xs text-gray-500 font-semibold">مستبعد</span>
+              <span id="adminKpiExcluded" class="text-xl font-extrabold text-red-700">0</span>
+            </div>
+          </div>
+
+          <!-- Multi-filter Toolbar -->
+          <div class="bg-white rounded-2xl border border-sandBorder p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+            <input id="adminFilterSearch" type="text" placeholder="بحث بالاسم، الرقم، الكلية..." oninput="adminPage=1; renderAdminTable()" class="px-3.5 py-2 rounded-xl border border-sandBorder bg-ivoryWarm/60 text-sm outline-none focus:border-emeraldMid" />
+            <select id="adminFilterStatus" onchange="adminPage=1; renderAdminTable()" class="px-3.5 py-2 rounded-xl border border-sandBorder bg-ivoryWarm/60 text-sm outline-none focus:border-emeraldMid">
+              <option value="">كل الحالات</option>
+              <option value="★ متأهل">★ متأهل</option>
+              <option value="غير متأهل (ترتيب)">غير متأهل (ترتيب)</option>
+              <option value="مستبعد">مستبعد</option>
+            </select>
+            <select id="adminFilterAttendance" onchange="adminPage=1; renderAdminTable()" class="px-3.5 py-2 rounded-xl border border-sandBorder bg-ivoryWarm/60 text-sm outline-none focus:border-emeraldMid">
+              <option value="">كل حالات الحضور</option>
+              <option value="✓ حضر">✓ حضر</option>
+              <option value="لم يحضر">لم يحضر</option>
+            </select>
+            <select id="adminFilterCollege" onchange="adminPage=1; renderAdminTable()" class="px-3.5 py-2 rounded-xl border border-sandBorder bg-ivoryWarm/60 text-sm outline-none focus:border-emeraldMid">
+              <option value="">كل الكليات</option>
+            </select>
+            <select id="adminFilterGender" onchange="adminPage=1; renderAdminTable()" class="px-3.5 py-2 rounded-xl border border-sandBorder bg-ivoryWarm/60 text-sm outline-none focus:border-emeraldMid">
+              <option value="">الكل (ذكر/أنثى)</option>
+              <option value="أنثى">أنثى</option>
+              <option value="ذكر">ذكر</option>
+            </select>
+            <button onclick="resetAdminFilters()" class="px-3.5 py-2 rounded-xl border border-sandBorder bg-ivoryWarm hover:bg-sandBorder/40 text-sm font-semibold text-emeraldDeep transition">
+              إعادة تعيين
+            </button>
+          </div>
+
+          <!-- Table Card -->
+          <div class="bg-white rounded-2xl border border-sandBorder shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-right text-sm">
+                <thead class="bg-emeraldDeep text-white text-xs">
+                  <tr>
+                    <th class="p-3 cursor-pointer hover:bg-emeraldMid whitespace-nowrap" onclick="sortAdminTable('id')">م ↕</th>
+                    <th class="p-3 cursor-pointer hover:bg-emeraldMid whitespace-nowrap" onclick="sortAdminTable('name')">الاسم الثلاثي ↕</th>
+                    <th class="p-3 cursor-pointer hover:bg-emeraldMid whitespace-nowrap" onclick="sortAdminTable('gender')">الجنس ↕</th>
+                    <th class="p-3 cursor-pointer hover:bg-emeraldMid whitespace-nowrap" onclick="sortAdminTable('college')">الكلية / المعهد ↕</th>
+                    <th class="p-3 cursor-pointer hover:bg-emeraldMid whitespace-nowrap" onclick="sortAdminTable('score')">النتيجة ↕</th>
+                    <th class="p-3 cursor-pointer hover:bg-emeraldMid whitespace-nowrap" onclick="sortAdminTable('attendance')">حضور الجلسة ↕</th>
+                    <th class="p-3 cursor-pointer hover:bg-emeraldMid whitespace-nowrap" onclick="sortAdminTable('submittedAt')">وقت الإرسال ↕</th>
+                    <th class="p-3 cursor-pointer hover:bg-emeraldMid whitespace-nowrap" onclick="sortAdminTable('status')">حالة التأهل ↕</th>
+                    <th class="p-3 whitespace-nowrap">السبب / الترتيب</th>
+                    <th class="p-3 whitespace-nowrap text-center">إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="adminTableBody" class="divide-y divide-sandBorder/60"></tbody>
+              </table>
+            </div>
+            <!-- Pagination -->
+            <div class="p-4 border-t border-sandBorder bg-ivoryWarm/40 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+              <div id="adminTableCount" class="text-gray-600 font-semibold">عرض 0 من أصل 0 مشارك</div>
+              <div class="flex items-center gap-2">
+                <select id="adminPageSize" onchange="adminPage=1; renderAdminTable()" class="px-2.5 py-1.5 rounded-lg border border-sandBorder bg-white outline-none">
+                  <option value="25">25 / صفحة</option>
+                  <option value="50">50 / صفحة</option>
+                  <option value="9999">الكل</option>
+                </select>
+                <div id="adminPaginationBtns" class="flex items-center gap-1"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-Tab 2: Import / Export & Backup -->
+        <div id="adminSub-io" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-sandBorder p-6 space-y-4">
+            <h3 class="font-bold text-lg text-emeraldDeep">تصدير البيانات والنسخ الاحتياطي</h3>
+            <p class="text-xs text-gray-500">قم بتصدير النتائج الحالية بصيغة Excel أو CSV (دعم كامل للعربية) أو نسخة احتياطية JSON.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button onclick="exportXLSX()" class="py-3 px-4 rounded-xl hero-gradient text-white text-sm font-bold hover:opacity-95 transition">تصدير Excel (.xlsx)</button>
+              <button onclick="exportCSV()" class="py-3 px-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-bold hover:bg-emerald-100 transition">تصدير CSV</button>
+              <button onclick="exportJSON()" class="py-3 px-4 rounded-xl bg-amber-50 border border-goldAntique/50 text-emeraldDeep text-sm font-bold hover:bg-amber-100 transition">نسخة JSON</button>
+            </div>
+            <hr class="border-sandBorder my-4" />
+            <div>
+              <h4 class="font-bold text-sm text-red-700 mb-2">استعادة البيانات الأصلية</h4>
+              <p class="text-xs text-gray-500 mb-3">سيؤدي ذلك إلى إعادة تعيين قائمة المشاركين بالكامل إلى السجلات الأصلية المعتمدة (171 مشارك).</p>
+              <button onclick="confirmRestoreInitial()" class="py-2.5 px-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-bold hover:bg-red-100 transition">
+                استعادة البيانات الأصلية (171 مشارك)
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-sandBorder p-6 space-y-4">
+            <h3 class="font-bold text-lg text-emeraldDeep">استيراد من ملف Excel أو CSV</h3>
+            <p class="text-xs text-gray-500">يدعم القراءة التلقائية للأعمدة العربية المطابقة لملف النتائج الرسمي.</p>
+            <label class="block border-2 border-dashed border-goldAntique/60 bg-ivoryWarm/60 rounded-2xl p-6 text-center cursor-pointer hover:bg-amber-50/50 transition">
+              <input id="importFileInput" type="file" accept=".xlsx,.xls,.csv" onchange="handleImportFile(event)" class="hidden" />
+              <div class="text-emeraldDeep font-bold text-sm mb-1">اضغط هنا لاختيار ملف (.xlsx أو .csv)</div>
+              <div class="text-xs text-gray-500">أو اسحب الملف وأفلته داخل المربع</div>
+            </label>
+            <div id="importPreviewArea" class="hidden space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- Sub-Tab 3: Audit Log -->
+        <div id="adminSub-audit" class="hidden bg-white rounded-2xl border border-sandBorder p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-lg text-emeraldDeep">سجل التعديلات الإدارية</h3>
+              <p class="text-xs text-gray-500">يوثّق كل إضافة أو تعديل أو حذف أو استيراد بشكل زمني</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="auditSearchInput" type="text" placeholder="بحث في السجل..." oninput="renderAuditLog()" class="px-3.5 py-2 rounded-xl border border-sandBorder bg-ivoryWarm/60 text-sm outline-none" />
+              <button onclick="confirmClearAudit()" class="px-3.5 py-2 rounded-xl border border-red-200 bg-red-50 text-red-700 text-xs font-bold hover:bg-red-100">مسح السجل</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto max-h-96 overflow-y-auto border border-sandBorder rounded-xl">
+            <table class="w-full text-right text-xs sm:text-sm">
+              <thead class="bg-ivoryWarm text-emeraldDeep border-b border-sandBorder sticky top-0">
+                <tr>
+                  <th class="p-3">التاريخ والوقت</th>
+                  <th class="p-3">الإجراء</th>
+                  <th class="p-3">المسؤول</th>
+                  <th class="p-3">الهدف</th>
+                  <th class="p-3">التفاصيل / التغيير</th>
+                </tr>
+              </thead>
+              <tbody id="auditTableBody" class="divide-y divide-sandBorder/60"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub-Tab 4: Settings -->
+        <div id="adminSub-settings" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-sandBorder p-6 space-y-4">
+            <h3 class="font-bold text-lg text-emeraldDeep">إعدادات البوابة والإعلان</h3>
+            <div class="flex items-center justify-between p-3 rounded-xl bg-ivoryWarm border border-sandBorder">
+              <span class="text-sm font-semibold text-emeraldDeep">تفعيل شريط الإعلان أعلى البوابة</span>
+              <input id="settingAnnouncementEnabled" type="checkbox" class="w-5 h-5 accent-emeraldDeep cursor-pointer" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">نص الإعلان</label>
+              <textarea id="settingAnnouncementText" rows="3" placeholder="مثال: يبدأ تسليم الشهادات يوم الأحد الساعة 10 صباحاً..." class="w-full px-3.5 py-2.5 rounded-xl border border-sandBorder bg-ivoryWarm/60 text-sm outline-none focus:border-emeraldMid"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">عنوان المسابقة</label>
+              <input id="settingCompTitle" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-sandBorder bg-ivoryWarm/60 text-sm outline-none focus:border-emeraldMid" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">الوصف الفرعي</label>
+              <input id="settingCompSubtitle" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-sandBorder bg-ivoryWarm/60 text-sm outline-none focus:border-emeraldMid" />
+            </div>
+            <button onclick="saveGeneralSettings()" class="w-full py-2.5 rounded-xl hero-gradient text-white font-bold text-sm hover:opacity-95 transition">حفظ الإعدادات</button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-sandBorder p-6 space-y-4">
+            <h3 class="font-bold text-lg text-emeraldDeep">تغيير كلمة مرور الإدارة</h3>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">كلمة المرور الحالية</label>
+              <input id="settingOldPass" type="password" class="w-full px-3.5 py-2.5 rounded-xl border border-sandBorder bg-ivoryWarm/60 text-sm outline-none focus:border-emeraldMid" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">كلمة المرور الجديدة (8 أحرف على الأقل)</label>
+              <input id="settingNewPass" type="password" class="w-full px-3.5 py-2.5 rounded-xl border border-sandBorder bg-ivoryWarm/60 text-sm outline-none focus:border-emeraldMid" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">تأكيد كلمة المرور الجديدة</label>
+              <input id="settingConfirmPass" type="password" class="w-full px-3.5 py-2.5 rounded-xl border border-sandBorder bg-ivoryWarm/60 text-sm outline-none focus:border-emeraldMid" />
+            </div>
+            <button onclick="handleChangePassword()" class="w-full py-2.5 rounded-xl gold-gradient text-emeraldDeep font-bold text-sm hover:opacity-95 transition shadow">تحديث كلمة المرور</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Official Footer -->
+  <footer class="bg-emeraldDeep text-white/85 border-t border-goldAntique/40 mt-auto no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+        <div class="text-center md:text-right leading-relaxed">
+          <div class="font-bold text-goldLight mb-1">معايير التأهل الرسمية لمسابقة شروط النهضة</div>
+          <p class="text-white/75">درجة لا تقل عن 80% • قراءة الكتاب كاملاً • الانتساب لجامعة حمص • تأهل أعلى 3 مقاعد في كل كلية بعد كسر التعادل بالأفضلية للحضور ثم أسبقية وقت الإرسال.</p>
+        </div>
+        <div class="flex items-center gap-4 shrink-0">
+          <button onclick="switchTab('admin')" class="text-goldLight/80 hover:text-goldLight underline underline-offset-4 transition">دخول الإدارة</button>
+          <span class="text-white/40">|</span>
+          <span class="text-white/60">© 2026 جامعة حمص</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 no-print"></div>
+
+  <!-- Reusable Modal Overlay -->
+  <div id="modalOverlay" class="modal-overlay hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div id="modalContent" class="bg-white rounded-3xl shadow-2xl border border-sandBorder w-full max-w-2xl max-h-[90vh] overflow-y-auto"></div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // EXACT Initial Dataset (All 171 Records)
+    const INITIAL_PARTICIPANTS = [
+      {id:1,name:"احلام يونس يونس",gender:"أنثى",college:"كلية الآداب والعلوم الإنسانية",score:100,attendance:"✓ حضر",submittedAt:"2026-12-18 20:10:16",status:"★ متأهل",reason:"المركز 1 في كلية الآداب والعلوم الإنسانية"},
+      {id:2,name:"هبة الله زياد نصرة",gender:"أنثى",college:"كلية العلوم",score:100,attendance:"✓ حضر",submittedAt:"2026-12-18 20:14:58",status:"★ متأهل",reason:"المركز 1 في كلية العلوم"},
+      {id:3,name:"رزان عبدالناصر كردي",gender:"أنثى",college:"كلية الهندسة الكيميائية والبترولية",score:100,attendance:"✓ حضر",submittedAt:"2026-12-18 20:16:20",status:"★ متأهل",reason:"المركز 1 في كلية الهندسة الكيميائية والبترولية"},
+      {id:4,name:"سيدرا محمد أسعد",gender:"أنثى",college:"كلية الآداب والعلوم الإنسانية",score:100,attendance:"✓ حضر",submittedAt:"2026-12-18 20:17:47",status:"★ متأهل",reason:"المركز 2 في كلية الآداب والعلوم الإنسانية"},
+      {id:5,name:"حازم معتز دالاتي",gender:"ذكر",college:"كلية الهندسة المعلوماتية",score:100,attendance:"✓ حضر",submittedAt:"2026-12-18 20:19:31",status:"★ متأهل",reason:"المركز 1 في كلية الهندسة المعلوماتية"},
+      {id:6,name:"بتول محمد بكار",gender:"أنثى",college:"كلية الهندسة الميكانيكية والكهربائية",score:100,attendance:"✓ حضر",submittedAt:"2026-12-18 20:33:43",status:"★ متأهل",reason:"المركز 1 في كلية الهندسة الميكانيكية والكهربائية"},
+      {id:7,name:"ايه محمد بكار",gender:"أنثى",college:"كلية الهندسة المعلوماتية",score:100,attendance:"✓ حضر",submittedAt:"2026-12-18 20:33:44",status:"★ متأهل",reason:"المركز 2 في كلية الهندسة المعلوماتية"},
+      {id:8,name:"وسام محمد عثمان",gender:"ذكر",college:"كلية الهندسة المعمارية",score:100,attendance:"✓ حضر",submittedAt:"2026-12-18 20:46:08",status:"★ متأهل",reason:"المركز 1 في كلية الهندسة المعمارية"},
+      {id:9,name:"اسماء مصعب سفره",gender:"أنثى",college:"كلية التربية",score:100,attendance:"✓ حضر",submittedAt:"2026-12-18 20:14:58",status:"★ متأهل",reason:"المركز 1 في كلية التربية"},
+      {id:10,name:"محمد صلاح قصبللي",gender:"ذكر",college:"كلية التربية",score:100,attendance:"لم يحضر",submittedAt:"2026-12-18 20:07:16",status:"★ متأهل",reason:"المركز 2 في كلية التربية"},
+      {id:11,name:"سلمى سليمان قدور",gender:"أنثى",college:"كلية الهندسة الزراعية",score:100,attendance:"لم يحضر",submittedAt:"2026-12-18 20:12:03",status:"★ متأهل",reason:"المركز 1 في كلية الهندسة الزراعية"},
+      {id:12,name:"زينب مصطفى سليمان",gender:"أنثى",college:"كلية الهندسة المعمارية",score:100,attendance:"لم يحضر",submittedAt:"2026-12-18 20:14:56",status:"★ متأهل",reason:"المركز 2 في كلية الهندسة المعمارية"},
+      {id:13,name:"نور عمار",gender:"أنثى",college:"كلية العلوم",score:100,attendance:"لم يحضر",submittedAt:"2026-12-18 20:16:47",status:"★ متأهل",reason:"المركز 2 في كلية العلوم"},
+      {id:14,name:"رغد احمد الناعم",gender:"أنثى",college:"كلية السياحة",score:100,attendance:"لم يحضر",submittedAt:"2026-12-18 20:21:03",status:"★ متأهل",reason:"المركز 1 في كلية السياحة"},
+      {id:15,name:"زينه صلاح العمشه",gender:"أنثى",college:"كلية الهندسة الميكانيكية والكهربائية",score:100,attendance:"لم يحضر",submittedAt:"2026-12-18 20:22:53",status:"★ متأهل",reason:"المركز 2 في كلية الهندسة الميكانيكية والكهربائية"},
+      {id:16,name:"بيان المرعي",gender:"أنثى",college:"كلية التربية",score:100,attendance:"لم يحضر",submittedAt:"2026-12-18 20:25:09",status:"★ متأهل",reason:"المركز 3 في كلية التربية"},
+      {id:17,name:"محمد خالد عيون السود",gender:"ذكر",college:"كلية الهندسة المعمارية",score:100,attendance:"لم يحضر",submittedAt:"2026-12-18 20:26:50",status:"★ متأهل",reason:"المركز 3 في كلية الهندسة المعمارية"},
+      {id:18,name:"ديمه مروان الحبيب",gender:"أنثى",college:"كلية الطب البشري",score:100,attendance:"لم يحضر",submittedAt:"2026-12-18 20:27:02",status:"★ متأهل",reason:"المركز 1 في كلية الطب البشري"},
+      {id:19,name:"ولاء عبدو السليمان",gender:"أنثى",college:"كلية العلوم",score:100,attendance:"لم يحضر",submittedAt:"2026-12-18 20:30:42",status:"★ متأهل",reason:"المركز 3 في كلية العلوم"},
+      {id:20,name:"محمد يامن نايف العويش",gender:"ذكر",college:"كلية الهندسة المعلوماتية",score:100,attendance:"لم يحضر",submittedAt:"2026-12-18 20:31:38",status:"★ متأهل",reason:"المركز 3 في كلية الهندسة المعلوماتية"},
+      {id:21,name:"اليسار يحيى ناصيف",gender:"أنثى",college:"كلية الهندسة الكيميائية والبترولية",score:100,attendance:"لم يحضر",submittedAt:"2026-12-18 20:32:13",status:"★ متأهل",reason:"المركز 2 في كلية الهندسة الكيميائية والبترولية"},
+      {id:22,name:"هبة صلاح العمشة",gender:"أنثى",college:"كلية الهندسة الميكانيكية والكهربائية",score:100,attendance:"لم يحضر",submittedAt:"2026-12-18 20:46:24",status:"★ متأهل",reason:"المركز 3 في كلية الهندسة الميكانيكية والكهربائية"},
+      {id:23,name:"تسنيم مصطفى المحمد",gender:"أنثى",college:"كلية الهندسة الكيميائية والبترولية",score:100,attendance:"لم يحضر",submittedAt:"2026-12-18 20:49:55",status:"★ متأهل",reason:"المركز 3 في كلية الهندسة الكيميائية والبترولية"},
+      {id:24,name:"زينب محمد باكير",gender:"أنثى",college:"كلية السياحة",score:98,attendance:"✓ حضر",submittedAt:"2026-12-18 20:12:13",status:"★ متأهل",reason:"المركز 2 في كلية السياحة"},
+      {id:25,name:"آية وائل عياش",gender:"أنثى",college:"كلية الطب البشري",score:98,attendance:"✓ حضر",submittedAt:"2026-12-18 20:13:44",status:"★ متأهل",reason:"المركز 2 في كلية الطب البشري"},
+      {id:26,name:"رزق طه حزوري",gender:"ذكر",college:"كلية الاقتصاد",score:98,attendance:"✓ حضر",submittedAt:"2026-12-18 20:20:00",status:"★ متأهل",reason:"المركز 1 في كلية الاقتصاد"},
+      {id:27,name:"إيفا علي يوسف",gender:"أنثى",college:"كلية العلوم الصحية",score:98,attendance:"✓ حضر",submittedAt:"2026-12-18 20:53:53",status:"★ متأهل",reason:"المركز 1 في كلية العلوم الصحية"},
+      {id:28,name:"لجين ياسر عويد الحيدر",gender:"أنثى",college:"كلية الآداب والعلوم الإنسانية",score:98,attendance:"لم يحضر",submittedAt:"2026-12-18 20:11:30",status:"★ متأهل",reason:"المركز 3 في كلية الآداب والعلوم الإنسانية"},
+      {id:29,name:"سلام خالد السالم",gender:"أنثى",college:"كلية العلوم الصحية",score:98,attendance:"لم يحضر",submittedAt:"2026-12-18 20:39:13",status:"★ متأهل",reason:"المركز 2 في كلية العلوم الصحية"},
+      {id:30,name:"ريمه محمّد كمالي",gender:"أنثى",college:"كلية الهندسة المدنية",score:96,attendance:"✓ حضر",submittedAt:"2026-12-18 20:22:18",status:"★ متأهل",reason:"المركز 1 في كلية الهندسة المدنية"},
+      {id:31,name:"يارا سامر شروف",gender:"أنثى",college:"كلية الصيدلة",score:96,attendance:"لم يحضر",submittedAt:"2026-12-18 20:12:48",status:"★ متأهل",reason:"المركز 1 في كلية الصيدلة"},
+      {id:32,name:"اماني علي العلي",gender:"أنثى",college:"كلية السياحة",score:96,attendance:"لم يحضر",submittedAt:"2026-12-18 20:38:07",status:"★ متأهل",reason:"المركز 3 في كلية السياحة"},
+      {id:33,name:"فاطمة باسم عكو",gender:"أنثى",college:"كلية الطب البشري",score:94,attendance:"✓ حضر",submittedAt:"2026-12-18 20:18:45",status:"★ متأهل",reason:"المركز 3 في كلية الطب البشري"},
+      {id:34,name:"مريم عبدالرزاق عشي",gender:"أنثى",college:"المعهد التقاني الزراعي",score:94,attendance:"✓ حضر",submittedAt:"2026-12-18 20:23:03",status:"★ متأهل",reason:"المركز 1 في المعهد التقاني الزراعي"},
+      {id:35,name:"أسماء ياسر قاسم",gender:"أنثى",college:"كلية العلوم الصحية",score:94,attendance:"لم يحضر",submittedAt:"2026-12-18 20:15:39",status:"★ متأهل",reason:"المركز 3 في كلية العلوم الصحية"},
+      {id:36,name:"لين معتز دالاتي",gender:"أنثى",college:"كلية الصيدلة",score:92,attendance:"✓ حضر",submittedAt:"2026-12-18 20:15:00",status:"★ متأهل",reason:"المركز 2 في كلية الصيدلة"},
+      {id:37,name:"سارة عبدالظاهر الإسماعيل",gender:"أنثى",college:"كلية الحقوق",score:92,attendance:"✓ حضر",submittedAt:"2026-12-18 20:24:56",status:"★ متأهل",reason:"المركز 1 في كلية الحقوق"},
+      {id:38,name:"دعاء حسام شنو",gender:"أنثى",college:"كلية الاقتصاد",score:92,attendance:"لم يحضر",submittedAt:"2026-12-18 20:12:40",status:"★ متأهل",reason:"المركز 2 في كلية الاقتصاد"},
+      {id:39,name:"مريم جمال قاقا",gender:"أنثى",college:"كلية الاقتصاد",score:90,attendance:"✓ حضر",submittedAt:"2026-12-18 20:17:37",status:"★ متأهل",reason:"المركز 3 في كلية الاقتصاد"},
+      {id:40,name:"دانا صبحي الطباع",gender:"أنثى",college:"كلية طب الاسنان",score:88,attendance:"✓ حضر",submittedAt:"2026-12-18 20:18:15",status:"★ متأهل",reason:"المركز 1 في كلية طب الاسنان"},
+      {id:41,name:"عبد الكريم خالد العبيد",gender:"ذكر",college:"المعهد التقاني للصناعات التطبيقية",score:88,attendance:"✓ حضر",submittedAt:"2026-12-18 20:35:56",status:"★ متأهل",reason:"المركز 1 في المعهد التقاني للصناعات التطبيقية"},
+      {id:42,name:"سنا سامر عبدالقادر",gender:"أنثى",college:"كلية الحقوق",score:86,attendance:"✓ حضر",submittedAt:"2026-12-18 20:15:12",status:"★ متأهل",reason:"المركز 2 في كلية الحقوق"},
+      {id:43,name:"بشار احمد قيسون",gender:"ذكر",college:"الكلية التطبيقية",score:86,attendance:"✓ حضر",submittedAt:"2026-12-18 20:26:16",status:"★ متأهل",reason:"المركز 1 في الكلية التطبيقية"},
+      {id:44,name:"عائشة سليمان رابعة",gender:"أنثى",college:"كلية الحقوق",score:82,attendance:"✓ حضر",submittedAt:"2026-12-18 20:31:06",status:"★ متأهل",reason:"المركز 3 في كلية الحقوق"},
+      {id:45,name:"فاطمه محمد بشير الحسين",gender:"أنثى",college:"الكلية التطبيقية",score:80,attendance:"✓ حضر",submittedAt:"2026-12-18 20:57:57",status:"★ متأهل",reason:"المركز 2 في الكلية التطبيقية"},
+      {id:46,name:"عائشة محمد الكدرو",gender:"أنثى",college:"كلية الهندسة المعمارية",score:100,attendance:"لم يحضر",submittedAt:"2026-12-18 20:43:33",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:47,name:"مازن الحمودة",gender:"ذكر",college:"كلية الهندسة الميكانيكية والكهربائية",score:100,attendance:"لم يحضر",submittedAt:"2026-12-18 20:55:48",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:48,name:"هبة ماهر الاعرج",gender:"أنثى",college:"كلية الهندسة الكيميائية والبترولية",score:98,attendance:"✓ حضر",submittedAt:"2026-12-18 20:13:56",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:49,name:"عائشه محمد حسام حسام الدين",gender:"أنثى",college:"كلية العلوم",score:98,attendance:"✓ حضر",submittedAt:"2026-12-18 20:22:52",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:50,name:"هبه احمد خلوف",gender:"أنثى",college:"كلية العلوم",score:98,attendance:"✓ حضر",submittedAt:"2026-12-18 20:23:16",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:51,name:"محمد عمر وليد ادريس",gender:"ذكر",college:"كلية العلوم",score:98,attendance:"✓ حضر",submittedAt:"2026-12-18 20:41:41",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:52,name:"رنا رائد الفرج",gender:"أنثى",college:"كلية الهندسة المعمارية",score:98,attendance:"لم يحضر",submittedAt:"2026-12-18 20:11:55",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:53,name:"سندس ضياء الخطيب",gender:"أنثى",college:"كلية الآداب والعلوم الإنسانية",score:98,attendance:"لم يحضر",submittedAt:"2026-12-18 20:14:44",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:54,name:"زينة هيثم ريا",gender:"أنثى",college:"كلية الآداب والعلوم الإنسانية",score:98,attendance:"لم يحضر",submittedAt:"2026-12-18 20:15:55",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:55,name:"بتول أيمن الطالب",gender:"أنثى",college:"كلية الهندسة المعمارية",score:98,attendance:"لم يحضر",submittedAt:"2026-12-18 20:33:47",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:56,name:"براءة محمود الضاهر الخطيب",gender:"أنثى",college:"كلية التربية",score:98,attendance:"لم يحضر",submittedAt:"2026-12-18 20:36:23",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:57,name:"فراس حمزة الاشمط",gender:"ذكر",college:"كلية الآداب والعلوم الإنسانية",score:96,attendance:"✓ حضر",submittedAt:"2026-12-18 20:19:16",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:58,name:"حسين محمود الموسى",gender:"ذكر",college:"كلية الهندسة المعلوماتية",score:96,attendance:"✓ حضر",submittedAt:"2026-12-18 20:21:10",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:59,name:"ماريا أسامه عباره",gender:"أنثى",college:"كلية العلوم",score:96,attendance:"✓ حضر",submittedAt:"2026-12-18 20:29:29",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:60,name:"فاطمة محمد بكار",gender:"أنثى",college:"كلية الهندسة الميكانيكية والكهربائية",score:96,attendance:"✓ حضر",submittedAt:"2026-12-18 20:44:44",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:61,name:"عبد الرؤوف اسامة المغربل",gender:"أنثى",college:"كلية الآداب والعلوم الإنسانية",score:96,attendance:"لم يحضر",submittedAt:"2026-12-18 20:17:18",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:62,name:"حلا مازن حواره",gender:"أنثى",college:"كلية الهندسة الميكانيكية والكهربائية",score:96,attendance:"لم يحضر",submittedAt:"2026-12-18 20:50:35",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:63,name:"رقية حذيفة المصري",gender:"أنثى",college:"كلية الآداب والعلوم الإنسانية",score:94,attendance:"✓ حضر",submittedAt:"2026-12-18 20:16:52",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:64,name:"ريان حسام الخطيب",gender:"أنثى",college:"كلية الهندسة المعمارية",score:94,attendance:"✓ حضر",submittedAt:"2026-12-18 20:19:53",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:65,name:"رؤى جمال نجم",gender:"أنثى",college:"كلية الهندسة الكيميائية والبترولية",score:94,attendance:"✓ حضر",submittedAt:"2026-12-18 20:21:29",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:66,name:"تقى محمد قصاد",gender:"أنثى",college:"كلية الآداب والعلوم الإنسانية",score:94,attendance:"✓ حضر",submittedAt:"2026-12-18 20:31:40",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:67,name:"عبدالمجيد مصطفى المرعي",gender:"ذكر",college:"كلية الهندسة المعلوماتية",score:94,attendance:"✓ حضر",submittedAt:"2026-12-18 20:54:30",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:68,name:"ايفا ياسر قاسم",gender:"أنثى",college:"كلية الهندسة المعلوماتية",score:94,attendance:"لم يحضر",submittedAt:"2026-12-18 20:19:21",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:69,name:"سلام نور الدين عبد اللطيف",gender:"أنثى",college:"كلية التربية",score:94,attendance:"لم يحضر",submittedAt:"2026-12-18 20:51:08",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:70,name:"محمد فيصل الصيادي",gender:"ذكر",college:"كلية الهندسة الكيميائية والبترولية",score:94,attendance:"لم يحضر",submittedAt:"2026-12-18 21:05:29",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:71,name:"عبد العزيز أحمد المرابع",gender:"ذكر",college:"كلية الآداب والعلوم الإنسانية",score:92,attendance:"✓ حضر",submittedAt:"2026-12-18 20:16:05",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:72,name:"حازم يوسف عديه",gender:"ذكر",college:"كلية الهندسة الميكانيكية والكهربائية",score:92,attendance:"✓ حضر",submittedAt:"2026-12-18 20:20:50",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:73,name:"عبدالباري اسامة سفور",gender:"ذكر",college:"كلية الهندسة المعلوماتية",score:92,attendance:"✓ حضر",submittedAt:"2026-12-18 20:22:40",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:74,name:"حنين عبد الإله دعاس",gender:"أنثى",college:"كلية الطب البشري",score:92,attendance:"لم يحضر",submittedAt:"2026-12-18 20:41:49",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:75,name:"محمد نور رضوان عوده",gender:"ذكر",college:"كلية الهندسة الميكانيكية والكهربائية",score:90,attendance:"✓ حضر",submittedAt:"2026-12-18 20:14:52",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:76,name:"محمد طلال الكلش",gender:"ذكر",college:"كلية الطب البشري",score:90,attendance:"✓ حضر",submittedAt:"2026-12-18 20:16:36",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:77,name:"أمل أحمد الحلبي",gender:"أنثى",college:"كلية العلوم",score:90,attendance:"✓ حضر",submittedAt:"2026-12-18 20:36:49",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:78,name:"نجوى يوسف رجوب",gender:"أنثى",college:"كلية الطب البشري",score:90,attendance:"لم يحضر",submittedAt:"2026-12-18 20:18:51",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:79,name:"الشيماء خالد الجاسم",gender:"أنثى",college:"كلية الهندسة الكيميائية والبترولية",score:90,attendance:"لم يحضر",submittedAt:"2026-12-18 20:26:23",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:80,name:"سامية عبد الحليم الحلو",gender:"أنثى",college:"كلية الطب البشري",score:88,attendance:"✓ حضر",submittedAt:"2026-12-18 20:09:00",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:81,name:"فرح محمود المصطفى",gender:"أنثى",college:"كلية الهندسة المعمارية",score:88,attendance:"✓ حضر",submittedAt:"2026-12-18 20:11:40",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:82,name:"عبد الله محمد زاهي العباس",gender:"ذكر",college:"كلية الطب البشري",score:88,attendance:"لم يحضر",submittedAt:"2026-12-18 20:15:43",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:83,name:"عبد العزيز محمد سليم احمد",gender:"ذكر",college:"كلية الهندسة الكيميائية والبترولية",score:88,attendance:"لم يحضر",submittedAt:"2026-12-18 20:18:15",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:84,name:"زينه محمد فاروق حشمي",gender:"أنثى",college:"كلية الهندسة الميكانيكية والكهربائية",score:88,attendance:"لم يحضر",submittedAt:"2026-12-18 20:25:35",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:85,name:"كاتيا رفيق عاقل",gender:"أنثى",college:"كلية التربية",score:88,attendance:"لم يحضر",submittedAt:"2026-12-18 20:34:33",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:86,name:"أسيا جمعه الموسى الفرملي",gender:"أنثى",college:"كلية العلوم",score:86,attendance:"✓ حضر",submittedAt:"2026-12-18 20:23:19",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:87,name:"ياسمين اياد الشيخة",gender:"أنثى",college:"كلية السياحة",score:86,attendance:"✓ حضر",submittedAt:"2026-12-18 20:30:31",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:88,name:"سدرة المنتهى رشدي تريس",gender:"أنثى",college:"كلية الهندسة الكيميائية والبترولية",score:86,attendance:"لم يحضر",submittedAt:"2026-12-18 20:12:12",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:89,name:"بيان احمد اتوزبير",gender:"أنثى",college:"كلية العلوم الصحية",score:86,attendance:"لم يحضر",submittedAt:"2026-12-18 21:18:12",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:90,name:"امنه مروان الشيخ عمر",gender:"أنثى",college:"كلية الاقتصاد",score:84,attendance:"✓ حضر",submittedAt:"2026-12-18 20:14:44",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:91,name:"ختام ياسين بركات",gender:"أنثى",college:"كلية الاقتصاد",score:84,attendance:"✓ حضر",submittedAt:"2026-12-18 20:21:10",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:92,name:"عبير لويس عمشي",gender:"أنثى",college:"كلية الهندسة الكيميائية والبترولية",score:84,attendance:"✓ حضر",submittedAt:"2026-12-18 20:21:54",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:93,name:"فرح محمد مفيد بازرباشي",gender:"أنثى",college:"كلية الهندسة المعمارية",score:84,attendance:"✓ حضر",submittedAt:"2026-12-18 20:26:01",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:94,name:"مرح محمد طلب",gender:"أنثى",college:"كلية الهندسة المعلوماتية",score:84,attendance:"✓ حضر",submittedAt:"2026-12-18 20:28:21",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:95,name:"ساره عبد العليم العلي",gender:"أنثى",college:"كلية العلوم",score:84,attendance:"✓ حضر",submittedAt:"2026-12-18 20:39:29",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:96,name:"هدى زياد لحلح",gender:"أنثى",college:"كلية التربية",score:84,attendance:"لم يحضر",submittedAt:"2026-12-18 20:16:44",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:97,name:"لبابة عبد الودود صطوف",gender:"أنثى",college:"كلية العلوم",score:84,attendance:"لم يحضر",submittedAt:"2026-12-18 20:24:53",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:98,name:"ريم محمد عدنان الوفائي",gender:"أنثى",college:"كلية التربية",score:84,attendance:"لم يحضر",submittedAt:"2026-12-18 20:29:47",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:99,name:"بيسان محمد ناصر شيحان",gender:"أنثى",college:"كلية العلوم الصحية",score:84,attendance:"لم يحضر",submittedAt:"2026-12-18 20:37:38",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:100,name:"مروة رسول العكاري",gender:"أنثى",college:"كلية العلوم",score:84,attendance:"لم يحضر",submittedAt:"2026-12-18 20:58:54",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:101,name:"رانية طلال دعدوش",gender:"أنثى",college:"كلية الآداب والعلوم الإنسانية",score:84,attendance:"لم يحضر",submittedAt:"2026-12-18 21:04:44",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:102,name:"روان نعيم سفرجي",gender:"أنثى",college:"كلية الهندسة الميكانيكية والكهربائية",score:82,attendance:"✓ حضر",submittedAt:"2026-12-18 20:22:49",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:103,name:"شادن محمد اسامه هلالي",gender:"أنثى",college:"كلية السياحة",score:82,attendance:"✓ حضر",submittedAt:"2026-12-18 20:25:40",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:104,name:"ريم عبدالحكيم الحافظ",gender:"أنثى",college:"كلية الهندسة الكيميائية والبترولية",score:82,attendance:"✓ حضر",submittedAt:"2026-12-18 20:26:47",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:105,name:"أروى حمود شنات",gender:"أنثى",college:"كلية العلوم الصحية",score:82,attendance:"✓ حضر",submittedAt:"2026-12-18 20:56:02",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:106,name:"ريان صبحي قضيب البان",gender:"أنثى",college:"كلية الهندسة المعلوماتية",score:82,attendance:"لم يحضر",submittedAt:"2026-12-18 20:30:02",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:107,name:"جودي خالد الكرن",gender:"أنثى",college:"كلية السياحة",score:82,attendance:"لم يحضر",submittedAt:"2026-12-18 20:51:09",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:108,name:"ريم محمد طلب",gender:"أنثى",college:"كلية الهندسة الميكانيكية والكهربائية",score:80,attendance:"✓ حضر",submittedAt:"2026-12-18 20:28:26",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:109,name:"سارة بشار النجار",gender:"أنثى",college:"كلية العلوم",score:80,attendance:"✓ حضر",submittedAt:"2026-12-18 20:55:08",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:110,name:"Bushra omar Alhaj Hasan",gender:"أنثى",college:"كلية الحقوق",score:80,attendance:"لم يحضر",submittedAt:"2026-12-18 20:20:37",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:111,name:"دانية طلال دعدوش",gender:"أنثى",college:"كلية الآداب والعلوم الإنسانية",score:80,attendance:"لم يحضر",submittedAt:"2026-12-18 20:24:08",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:112,name:"براءه خليف الشعله",gender:"أنثى",college:"كلية الآداب والعلوم الإنسانية",score:80,attendance:"لم يحضر",submittedAt:"2026-12-18 20:56:15",status:"غير متأهل (ترتيب)",reason:"مستوفٍ للشروط لكن خارج أعلى 3 مقاعد في الكلية (بعد كسر التعادل)"},
+      {id:113,name:"أسماء أحمد حاج موسى",gender:"أنثى",college:"كلية الهندسة المعلوماتية",score:96,attendance:"✓ حضر",submittedAt:"2026-12-18 20:58:17",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:114,name:"حلا حسان جعفر",gender:"أنثى",college:"كلية الهندسة الكيميائية والبترولية",score:96,attendance:"لم يحضر",submittedAt:"2026-12-18 20:21:49",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:115,name:"رقية محمد حافظ سعيدي",gender:"أنثى",college:"المعهد التقاني للحاسوب",score:94,attendance:"✓ حضر",submittedAt:"2026-12-18 20:17:05",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:116,name:"آلاء خالد رضوان",gender:"أنثى",college:"كلية طب الاسنان",score:94,attendance:"✓ حضر",submittedAt:"2026-12-18 20:31:43",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:117,name:"راما اسامه عزيز",gender:"أنثى",college:"كلية الهندسة المعمارية",score:94,attendance:"لم يحضر",submittedAt:"2026-12-18 20:27:13",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:118,name:"زينب محمد شريدة",gender:"أنثى",college:"كلية الهندسة المدنية",score:92,attendance:"✓ حضر",submittedAt:"2026-12-18 20:54:00",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:119,name:"ريان تمام مولى",gender:"أنثى",college:"كلية الهندسة الكيميائية والبترولية",score:92,attendance:"لم يحضر",submittedAt:"2026-12-18 20:27:56",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:120,name:"عالية زكريا رعد",gender:"أنثى",college:"كلية طب الاسنان",score:92,attendance:"لم يحضر",submittedAt:"2026-12-18 20:56:45",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:121,name:"يوسف موسى الحريري",gender:"ذكر",college:"كلية الطب البشري",score:90,attendance:"✓ حضر",submittedAt:"2026-12-18 21:07:08",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:122,name:"هبة محمد عدنان الوفائي",gender:"أنثى",college:"كلية الآداب والعلوم الإنسانية",score:90,attendance:"لم يحضر",submittedAt:"2026-12-18 20:27:08",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:123,name:"محمد مالك محمد الزنك",gender:"ذكر",college:"كلية طب الاسنان",score:88,attendance:"✓ حضر",submittedAt:"2026-12-18 20:32:48",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:124,name:"عبد المؤمن مروان لطوف",gender:"ذكر",college:"كلية العلوم",score:88,attendance:"لم يحضر",submittedAt:"2026-12-18 20:23:07",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:125,name:"آلاء أحمد حاج موسى",gender:"أنثى",college:"كلية الآداب والعلوم الإنسانية",score:86,attendance:"✓ حضر",submittedAt:"2026-12-18 21:04:51",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:126,name:"حسين عدنان العجيلي",gender:"ذكر",college:"كلية الاقتصاد",score:86,attendance:"لم يحضر",submittedAt:"2026-12-18 20:20:23",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:127,name:"ايمن فلاح المحمد",gender:"ذكر",college:"كلية الهندسة المعمارية",score:84,attendance:"لم يحضر",submittedAt:"2026-12-18 20:24:25",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:128,name:"مروه محمد ابراهيم رمضون",gender:"أنثى",college:"كلية الهندسة المعمارية",score:84,attendance:"لم يحضر",submittedAt:"2026-12-18 20:35:30",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:129,name:"زينة حازم عبّارة",gender:"أنثى",college:"كلية الهندسة المعمارية",score:84,attendance:"لم يحضر",submittedAt:"2026-12-18 20:44:59",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:130,name:"سيدرا زكريا ابراهيم",gender:"أنثى",college:"كلية الهندسة المعمارية",score:82,attendance:"✓ حضر",submittedAt:"2026-12-18 20:20:08",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:131,name:"حلا احمد ابراهيم",gender:"أنثى",college:"المعهد الهندسي للادارة والرقمنة الجامعة الافتراضية",score:82,attendance:"✓ حضر",submittedAt:"2026-12-18 20:35:18",status:"مستبعد",reason:"خارج جامعة حمص (الجامعة الافتراضية)"},
+      {id:132,name:"نور الدين محمد طيب القاسمي",gender:"ذكر",college:"كلية الطب البشري",score:82,attendance:"لم يحضر",submittedAt:"2026-12-18 20:19:57",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:133,name:"سدره ابراهيم الحلاق",gender:"أنثى",college:"كلية التربية",score:82,attendance:"لم يحضر",submittedAt:"2026-12-18 20:26:30",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:134,name:"سيدرا حسين بربر",gender:"أنثى",college:"كلية الهندسة المعلوماتية",score:80,attendance:"✓ حضر",submittedAt:"2026-12-18 20:40:42",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:135,name:"سارة غياث والي",gender:"أنثى",college:"كلية العلوم الصحية",score:80,attendance:"✓ حضر",submittedAt:"2026-12-18 20:49:43",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:136,name:"سلمى أحمد الحوبة",gender:"أنثى",college:"كلية الهندسة الكيميائية والبترولية",score:78,attendance:"✓ حضر",submittedAt:"2026-12-18 20:16:27",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:137,name:"زينة رضا صافي",gender:"أنثى",college:"كلية العلوم الصحية",score:78,attendance:"لم يحضر",submittedAt:"2026-12-18 20:42:50",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:138,name:"عائشة محمد قصاد",gender:"أنثى",college:"كلية الهندسة الكيميائية والبترولية",score:78,attendance:"لم يحضر",submittedAt:"2026-12-18 20:46:29",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:139,name:"مجد مهند الرفاعي",gender:"ذكر",college:"كلية الهندسة الزراعية",score:78,attendance:"لم يحضر",submittedAt:"2026-12-18 20:54:09",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:140,name:"براءه عبدالله العبيدان",gender:"أنثى",college:"كلية الهندسة الميكانيكية والكهربائية",score:76,attendance:"✓ حضر",submittedAt:"2026-12-18 20:16:40",status:"مستبعد",reason:"الدرجة أقل من الحد الأدنى (80%)"},
+      {id:141,name:"رهف وائل الهزاع",gender:"أنثى",college:"كلية العلوم",score:76,attendance:"لم يحضر",submittedAt:"2026-12-18 20:20:18",status:"مستبعد",reason:"الدرجة أقل من الحد الأدنى (80%)"},
+      {id:142,name:"رند يحيى عوده",gender:"أنثى",college:"كلية العلوم الصحية",score:76,attendance:"لم يحضر",submittedAt:"2026-12-18 20:21:13",status:"مستبعد",reason:"الدرجة أقل من الحد الأدنى (80%)"},
+      {id:143,name:"آلاء محمود رجوب",gender:"أنثى",college:"كلية الاقتصاد",score:76,attendance:"لم يحضر",submittedAt:"2026-12-18 20:23:01",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:144,name:"آلاء عبدالله الأحمد",gender:"أنثى",college:"كلية العلوم",score:76,attendance:"لم يحضر",submittedAt:"2026-12-18 20:33:03",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:145,name:"مرح حسين خلوف",gender:"أنثى",college:"كلية طب الاسنان",score:76,attendance:"لم يحضر",submittedAt:"2026-12-18 20:34:10",status:"مستبعد",reason:"الدرجة أقل من الحد الأدنى (80%)"},
+      {id:146,name:"سحر محمد علي حسن آغا",gender:"أنثى",college:"كلية العلوم",score:74,attendance:"✓ حضر",submittedAt:"2026-12-18 21:01:14",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:147,name:"ماسا حسام الطويل",gender:"أنثى",college:"كلية العلوم",score:74,attendance:"لم يحضر",submittedAt:"2026-12-18 20:14:14",status:"مستبعد",reason:"الدرجة أقل من الحد الأدنى (80%)"},
+      {id:148,name:"ريم عبد المجيد أبو كحلة",gender:"أنثى",college:"كلية الهندسة الكيميائية والبترولية",score:74,attendance:"لم يحضر",submittedAt:"2026-12-18 20:26:20",status:"مستبعد",reason:"الدرجة أقل من الحد الأدنى (80%)"},
+      {id:149,name:"تيم يزيد كحيل",gender:"ذكر",college:"كلية الهندسة المدنية",score:74,attendance:"لم يحضر",submittedAt:"2026-12-18 20:54:34",status:"مستبعد",reason:"الدرجة أقل من الحد الأدنى (80%)"},
+      {id:150,name:"مايا محمود قاموعة",gender:"أنثى",college:"كلية الهندسة الزراعية",score:72,attendance:"لم يحضر",submittedAt:"2026-12-18 20:21:09",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:151,name:"مي يوسف الضيعي",gender:"أنثى",college:"كلية العلوم",score:72,attendance:"لم يحضر",submittedAt:"2026-12-18 20:42:09",status:"مستبعد",reason:"الدرجة أقل من الحد الأدنى (80%)"},
+      {id:152,name:"أحمد أيمن خاروفة",gender:"ذكر",college:"كلية الهندسة المعلوماتية",score:70,attendance:"✓ حضر",submittedAt:"2026-12-18 20:08:34",status:"مستبعد",reason:"الدرجة أقل من الحد الأدنى (80%)"},
+      {id:153,name:"راما وائل حميد",gender:"أنثى",college:"كلية التربية",score:70,attendance:"✓ حضر",submittedAt:"2026-12-18 20:43:37",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:154,name:"عبد العزيز عزيز القطيش",gender:"ذكر",college:"كلية الحقوق",score:70,attendance:"لم يحضر",submittedAt:"2026-12-18 20:14:18",status:"مستبعد",reason:"الدرجة أقل من الحد الأدنى (80%)"},
+      {id:155,name:"رند يوسف شاهين",gender:"أنثى",college:"كلية الصيدلة",score:70,attendance:"لم يحضر",submittedAt:"2026-12-18 20:16:56",status:"مستبعد",reason:"الدرجة أقل من الحد الأدنى (80%)"},
+      {id:156,name:"براءة جهاد العبد الله",gender:"أنثى",college:"المعهد التقاني للحاسوب",score:70,attendance:"لم يحضر",submittedAt:"2026-12-18 20:20:28",status:"مستبعد",reason:"الدرجة أقل من الحد الأدنى (80%)"},
+      {id:157,name:"رجاء عبد القادر الرفاعي",gender:"أنثى",college:"كلية الطب البشري",score:70,attendance:"لم يحضر",submittedAt:"2026-12-18 21:17:45",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:158,name:"روعه جعفر معروف",gender:"أنثى",college:"كلية الهندسة المعلوماتية",score:66,attendance:"✓ حضر",submittedAt:"2026-12-18 21:00:10",status:"مستبعد",reason:"الدرجة أقل من الحد الأدنى (80%)"},
+      {id:159,name:"نسرين عبدالساتر الدرويش",gender:"أنثى",college:"كلية الحقوق",score:66,attendance:"لم يحضر",submittedAt:"2026-12-18 20:12:13",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:160,name:"صدام عبيد الهويان",gender:"أنثى",college:"كلية السياحة",score:66,attendance:"لم يحضر",submittedAt:"2026-12-18 20:32:23",status:"مستبعد",reason:"الدرجة أقل من الحد الأدنى (80%)"},
+      {id:161,name:"فاطمة لؤي ملحم فاعوري",gender:"أنثى",college:"كلية الهندسة الميكانيكية والكهربائية",score:66,attendance:"لم يحضر",submittedAt:"2026-12-18 20:52:40",status:"مستبعد",reason:"الدرجة أقل من الحد الأدنى (80%)"},
+      {id:162,name:"خديجة عبدالله الحسن",gender:"أنثى",college:"كلية التربية",score:64,attendance:"لم يحضر",submittedAt:"2026-12-18 20:24:54",status:"مستبعد",reason:"الدرجة أقل من الحد الأدنى (80%)"},
+      {id:163,name:"محمد يحيى عوده",gender:"ذكر",college:"كلية الهندسة الميكانيكية والكهربائية",score:62,attendance:"✓ حضر",submittedAt:"2026-12-18 20:24:32",status:"مستبعد",reason:"الدرجة أقل من الحد الأدنى (80%)"},
+      {id:164,name:"عبدالرحمن محمد حسام شاهين",gender:"ذكر",college:"كلية الآداب والعلوم الإنسانية",score:62,attendance:"لم يحضر",submittedAt:"2026-12-18 20:18:04",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:165,name:"آلاء عبدالرحيم جعيلة",gender:"أنثى",college:"كلية العلوم",score:60,attendance:"لم يحضر",submittedAt:"2026-12-18 20:21:28",status:"مستبعد",reason:"الدرجة أقل من الحد الأدنى (80%)"},
+      {id:166,name:"منير أيمن بكور",gender:"ذكر",college:"كلية الاقتصاد",score:60,attendance:"لم يحضر",submittedAt:"2026-12-18 20:57:41",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:167,name:"آلاء العبد الله",gender:"أنثى",college:"كلية الهندسة الكيميائية والبترولية",score:58,attendance:"لم يحضر",submittedAt:"2026-12-18 20:49:39",status:"مستبعد",reason:"لم يقرأ الكتاب كاملاً"},
+      {id:168,name:"معلا عبد الرحمن الباشي",gender:"أنثى",college:"كلية التربية",score:58,attendance:"لم يحضر",submittedAt:"2026-12-18 20:56:29",status:"مستبعد",reason:"الدرجة أقل من الحد الأدنى (80%)"},
+      {id:169,name:"زينب بدر الدين حجك",gender:"أنثى",college:"المعهد التقاني لطب الأسنان",score:52,attendance:"لم يحضر",submittedAt:"2026-12-18 20:16:18",status:"مستبعد",reason:"الدرجة أقل من الحد الأدنى (80%)"},
+      {id:170,name:"هزار احمد الصالح",gender:"أنثى",college:"كلية العلوم",score:44,attendance:"✓ حضر",submittedAt:"2026-12-18 20:39:08",status:"مستبعد",reason:"الدرجة أقل من الحد الأدنى (80%)"},
+      {id:171,name:"حورية حيان عساف",gender:"أنثى",college:"المعهد التقاني لشؤون البادية والتصحر",score:44,attendance:"لم يحضر",submittedAt:"2026-12-18 20:18:07",status:"مستبعد",reason:"الدرجة أقل من الحد الأدنى (80%)"}
+    ];
+
+    // State
+    let participants = [];
+    let settings = {
+      title: 'مسابقة شروط النهضة',
+      subtitle: 'بوابة النتائج الرسمية — جامعة حمص',
+      announcementEnabled: false,
+      announcementText: ''
+    };
+    let auditLogs = [];
+    let adminUser = null;
+    let adminSort = { col: 'id', asc: true };
+    let adminPage = 1;
+    let selectedParticipant = null;
+    let charts = {};
+    let isFirebaseConnected = false;
+
+    const STORAGE_KEYS = {
+      data: 'nahda_participants_v1',
+      settings: 'nahda_settings_v1',
+      audit: 'nahda_audit_v1',
+      authHash: 'nahda_admin_hash_v1',
+      session: 'nahda_admin_session_v1'
+    };
+
+    const STATIC_SALT = 'shuroot-nahda-2026:';
+    // SHA-256 of STATIC_SALT + default password
+    const DEFAULT_PASS_HASH_FALLBACK = null;
+
+    // Smart Arabic & English Normalization
+    function normalizeText(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/[\u064B-\u065F\u0670]/g, '') // Strip diacritics / tashkeel
+        .replace(/[أإآٱ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLowerCase();
+    }
+
+    // SHA-256 hashing with Web Crypto API + pure fallback
+    async function sha256(message) {
+      if (window.crypto && window.crypto.subtle) {
+        const msgBuffer = new TextEncoder().encode(message);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      // Simple deterministic fallback for insecure contexts
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < message.length; i++) {
+        const ch = message.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+    }
+
+    async function getStoredAdminHash() {
+      const saved = localStorage.getItem(STORAGE_KEYS.authHash);
+      if (saved) return saved;
+      const defaultHash = await sha256(STATIC_SALT + 'Nahda@2026');
+      localStorage.setItem(STORAGE_KEYS.authHash, defaultHash);
+      return defaultHash;
+    }
+
+    // Persistence helpers
+    function loadLocalState() {
+      try {
+        const p = localStorage.getItem(STORAGE_KEYS.data);
+        participants = p ? JSON.parse(p) : JSON.parse(JSON.stringify(INITIAL_PARTICIPANTS));
+      } catch (e) {
+        participants = JSON.parse(JSON.stringify(INITIAL_PARTICIPANTS));
+      }
+      try {
+        const s = localStorage.getItem(STORAGE_KEYS.settings);
+        if (s) settings = { ...settings, ...JSON.parse(s) };
+      } catch (e) {}
+      try {
+        const a = localStorage.getItem(STORAGE_KEYS.audit);
+        auditLogs = a ? JSON.parse(a) : [];
+      } catch (e) {
+        auditLogs = [];
+      }
+      const sess = sessionStorage.getItem(STORAGE_KEYS.session);
+      if (sess) adminUser = sess;
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.data, JSON.stringify(participants));
+        localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
+        localStorage.setItem(STORAGE_KEYS.audit, JSON.stringify(auditLogs));
+      } catch (e) {
+        showToast('تعذّر الحفظ المحلي: المساحة ممتلئة', 'error');
+      }
+    }
+
+    function addAudit(action, target, details) {
+      auditLogs.unshift({
+        time: new Date().toLocaleString('ar-SY'),
+        action,
+        admin: adminUser || 'admin',
+        target: target || '—',
+        details: details || ''
+      });
+      if (auditLogs.length > 300) auditLogs.length = 300;
+      saveLocalState();
+      renderAuditLog();
+    }
+
+    // Toast notification
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const div = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-red-700 text-white border-red-800'
+        : type === 'warning'
+        ? 'bg-amber-600 text-white border-amber-700'
+        : 'bg-emeraldDeep text-white border-goldAntique';
+      div.className = `${colors} px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-bold flex items-center gap-2 tab-fade`;
+      div.textContent = msg;
+      container.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        div.style.transition = 'opacity 0.3s';
+        setTimeout(() => div.remove(), 300);
+      }, 3200);
+    }
+
+    // Modal helpers
+    function openModal(html, maxWidth = 'max-w-2xl') {
+      const overlay = document.getElementById('modalOverlay');
+      const content = document.getElementById('modalContent');
+      content.className = `bg-white rounded-3xl shadow-2xl border border-sandBorder w-full ${maxWidth} max-h-[90vh] overflow-y-auto tab-fade`;
+      content.innerHTML = html;
+      overlay.classList.remove('hidden');
+    }
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.add('hidden');
+    }
+    document.getElementById('modalOverlay').addEventListener('click', e => {
+      if (e.target.id === 'modalOverlay') closeModal();
+    });
+
+    // Tab Navigation
+    function switchTab(tab) {
+      ['portal', 'stats', 'admin'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tabBtn-${t}`);
+        if (t === tab) {
+          btn.className = 'px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-goldAntique text-emeraldDeep shadow';
+        } else {
+          btn.className = 'px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-white/85 hover:text-white hover:bg-white/10';
+        }
+      });
+      if (tab === 'stats') renderStats();
+      if (tab === 'admin') renderAdminView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Helper: Get unique sorted colleges
+    function getUniqueColleges() {
+      return [...new Set(participants.map(p => p.college).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ar'));
+    }
+
+    function populateCollegeDropdowns() {
+      const colleges = getUniqueColleges();
+      const ids = ['searchCollegeFilter', 'honorCollegeFilter', 'adminFilterCollege'];
+      ids.forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const current = sel.value;
+        const defaultLabel = id === 'adminFilterCollege' ? 'كل الكليات' : 'جميع الكليات والمعاهد';
+        sel.innerHTML = `<option value="">${defaultLabel}</option>` +
+          colleges.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        if (colleges.includes(current)) sel.value = current;
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function statusBadgeHtml(status) {
+      if (status === '★ متأهل') {
+        return `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-[#E6F6F1] text-[#0D7A5F] border border-[#0D7A5F]/20">★ متأهل</span>`;
+      }
+      if (status === 'غير متأهل (ترتيب)') {
+        return `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-[#FEF5DC] text-[#9A6700] border border-[#9A6700]/20">غير متأهل (ترتيب)</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-[#FEECEB] text-[#B42318] border border-[#B42318]/20">مستبعد</span>`;
+    }
+
+    function applySettingsToUI() {
+      document.getElementById('navTitle').textContent = settings.title;
+      document.getElementById('navSubtitle').textContent = settings.subtitle;
+      document.getElementById('heroTitle').textContent = `النتائج النهائية لـ${settings.title}`;
+      const banner = document.getElementById('announcementBanner');
+      if (settings.announcementEnabled && settings.announcementText.trim()) {
+        document.getElementById('announcementText').textContent = settings.announcementText;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function updateHeroCounters() {
+      const total = participants.length;
+      const qualified = participants.filter(p => p.status === '★ متأهل').length;
+      const colleges = getUniqueColleges().length;
+      const top = total ? Math.max(...participants.map(p => Number(p.score) || 0)) : 0;
+      document.getElementById('heroTotalCount').textContent = total;
+      document.getElementById('heroQualifiedCount').textContent = qualified;
+      document.getElementById('heroCollegeCount').textContent = colleges;
+      document.getElementById('heroTopScore').textContent = top;
+    }
+
+    // ==================== SEARCH & RESULT CARD ====================
+    function filterBySmartQuery(query, college) {
+      const normQ = normalizeText(query);
+      const tokens = normQ ? normQ.split(' ').filter(Boolean) : [];
+      return participants.filter(p => {
+        if (college && p.college !== college) return false;
+        if (!tokens.length) return false;
+        const normName = normalizeText(p.name);
+        const normId = String(p.id);
+        return tokens.every(tok => normName.includes(tok) || normId === tok);
+      });
+    }
+
+    function handleLiveSearch() {
+      const q = document.getElementById('participantSearchInput').value;
+      const col = document.getElementById('searchCollegeFilter').value;
+      const box = document.getElementById('searchSuggestions');
+      if (!q.trim()) {
+        box.classList.add('hidden');
+        return;
+      }
+      const matches = filterBySmartQuery(q, col).slice(0, 8);
+      if (!matches.length) {
+        box.innerHTML = `<div class="p-4 text-xs text-gray-500 text-center">لم يتم العثور على مشارك مطابق. جرّب كتابة الاسم الأول أو جزء من الكنية.</div>`;
+        box.classList.remove('hidden');
+        return;
+      }
+      box.innerHTML = matches.map(p => `
+        <button type="button" onclick="selectParticipant(${p.id})" class="w-full text-right px-4 py-3 hover:bg-ivoryWarm flex items-center justify-between gap-2 transition">
+          <div>
+            <div class="font-bold text-sm text-emeraldDeep">${escapeHtml(p.name)}</div>
+            <div class="text-xs text-gray-500">${escapeHtml(p.college)}</div>
+          </div>
+          <span class="text-xs font-bold text-goldAntique">#${p.id}</span>
+        </button>
+      `).join('');
+      box.classList.remove('hidden');
+    }
+
+    function handleSearchSubmit(e) {
+      e.preventDefault();
+      document.getElementById('searchSuggestions').classList.add('hidden');
+      const q = document.getElementById('participantSearchInput').value;
+      const col = document.getElementById('searchCollegeFilter').value;
+      const matchesArea = document.getElementById('searchMatchesArea');
+      if (!q.trim()) {
+        showToast('الرجاء كتابة الاسم للبحث', 'warning');
+        return;
+      }
+      const matches = filterBySmartQuery(q, col);
+      if (matches.length === 1) {
+        matchesArea.classList.add('hidden');
+        selectParticipant(matches[0].id);
+      } else if (matches.length > 1) {
+        document.getElementById('resultCardContainer').classList.add('hidden');
+        document.getElementById('portalEmptyGuide').classList.add('hidden');
+        matchesArea.innerHTML = `
+          <div class="bg-white rounded-3xl border border-sandBorder p-5 shadow-sm">
+            <div class="text-sm font-bold text-emeraldDeep mb-3">تم العثور على (${matches.length}) نتائج مطابقة، اختر اسمك:</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${matches.map(p => `
+                <button onclick="selectParticipant(${p.id})" class="text-right p-4 rounded-2xl border border-sandBorder hover:border-emeraldMid hover:bg-ivoryWarm transition flex items-center justify-between">
+                  <div>
+                    <div class="font-bold text-emeraldDeep">${escapeHtml(p.name)}</div>
+                    <div class="text-xs text-gray-500 mt-0.5">${escapeHtml(p.college)}</div>
+                  </div>
+                  ${statusBadgeHtml(p.status)}
+                </button>
+              `).join('')}
+            </div>
+          </div>`;
+        matchesArea.classList.remove('hidden');
+      } else {
+        document.getElementById('resultCardContainer').classList.add('hidden');
+        document.getElementById('portalEmptyGuide').classList.add('hidden');
+        matchesArea.innerHTML = `
+          <div class="bg-white rounded-3xl border border-sandBorder p-8 text-center shadow-sm">
+            <div class="text-lg font-bold text-emeraldDeep mb-2">عذراً، لم يتم العثور على نتيجة مطابقة</div>
+            <p class="text-sm text-gray-500">تأكد من كتابة الاسم بشكل صحيح، أو جرّب البحث بالاسم الأول والكنية فقط، أو غيّر فلتر الكلية إلى «جميع الكليات والمعاهد».</p>
+          </div>`;
+        matchesArea.classList.remove('hidden');
+      }
+    }
+
+    function launchConfetti() {
+      const colors = ['#C9A24B', '#DFBA69', '#0B3B36', '#0D7A5F', '#10B981'];
+      for (let i = 0; i < 45; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        el.style.animationDuration = (2.2 + Math.random() * 2) + 's';
+        el.style.animationDelay = (Math.random() * 0.4) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4500);
+      }
+    }
+
+    function formatArabicDateTime(str) {
+      if (!str) return '—';
+      try {
+        const d = new Date(str.replace(' ', 'T'));
+        if (isNaN(d.getTime())) return str;
+        return d.toLocaleString('ar-SY', { dateStyle: 'medium', timeStyle: 'short' });
+      } catch (e) { return str; }
+    }
+
+    function selectParticipant(id) {
+      const p = participants.find(x => x.id === id);
+      if (!p) return;
+      selectedParticipant = p;
+      document.getElementById('searchSuggestions').classList.add('hidden');
+      document.getElementById('searchMatchesArea').classList.add('hidden');
+      document.getElementById('portalEmptyGuide').classList.add('hidden');
+      document.getElementById('participantSearchInput').value = p.name;
+
+      // Dynamic College Context
+      const collegePeers = participants.filter(x => x.college === p.college);
+      const sortedPeers = [...collegePeers].sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        const aAtt = a.attendance === '✓ حضر' ? 1 : 0;
+        const bAtt = b.attendance === '✓ حضر' ? 1 : 0;
+        if (bAtt !== aAtt) return bAtt - aAtt;
+        return String(a.submittedAt).localeCompare(String(b.submittedAt));
+      });
+      const rankInCollege = sortedPeers.findIndex(x => x.id === p.id) + 1;
+      const qualifiedInCollege = collegePeers.filter(x => x.status === '★ متأهل').length;
+      const collegeAvg = collegePeers.length
+        ? (collegePeers.reduce((s, x) => s + Number(x.score), 0) / collegePeers.length).toFixed(1)
+        : 0;
+      const globalAvg = participants.length
+        ? (participants.reduce((s, x) => s + Number(x.score), 0) / participants.length).toFixed(1)
+        : 0;
+
+      // Circular SVG Gauge math
+      const radius = 54;
+      const circ = 2 * Math.PI * radius;
+      const pct = Math.max(0, Math.min(100, Number(p.score) || 0));
+      const offset = circ - (pct / 100) * circ;
+      const gaugeColor = p.status === '★ متأهل' ? '#0D7A5F' : p.status === 'غير متأهل (ترتيب)' ? '#C9A24B' : '#B42318';
+
+      const container = document.getElementById('resultCardContainer');
+      container.innerHTML = `
+        <div class="bg-white rounded-3xl shadow-2xl border border-goldAntique/40 overflow-hidden tab-fade">
+          <!-- Print-only Official Header -->
+          <div class="print-only-header hidden text-center border-b-2 border-emeraldDeep pb-4 mb-4">
+            <h2 class="font-amiri text-3xl font-bold text-emeraldDeep">${escapeHtml(settings.title)}</h2>
+            <p class="text-sm text-gray-600">${escapeHtml(settings.subtitle)} — وثيقة نتيجة فردية</p>
+          </div>
+
+          <!-- Card Header -->
+          <div class="hero-gradient p-6 sm:p-8 text-white relative">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="text-xs text-goldLight font-semibold mb-1">بطاقة النتيجة الرسمية • الرقم التسلسلي #${p.id}</div>
+                <h3 class="font-amiri text-3xl sm:text-4xl font-bold text-white">${escapeHtml(p.name)}</h3>
+                <p class="text-sm text-white/85 mt-1">${escapeHtml(p.college)} • ${escapeHtml(p.gender)}</p>
+              </div>
+              <div class="shrink-0">${statusBadgeHtml(p.status)}</div>
+            </div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-6 sm:p-8 space-y-6">
+            <!-- Score Gauge + Benchmark Bar -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div class="md:col-span-4 flex flex-col items-center justify-center">
+                <div class="relative w-36 h-36">
+                  <svg class="w-full h-full -rotate-90" viewBox="0 0 128 128">
+                    <circle cx="64" cy="64" r="${radius}" fill="none" stroke="#E8E1D3" stroke-width="10"/>
+                    <circle cx="64" cy="64" r="${radius}" fill="none" stroke="${gaugeColor}" stroke-width="10" stroke-linecap="round"
+                      stroke-dasharray="${circ}" stroke-dashoffset="${offset}" style="transition: stroke-dashoffset 0.8s ease-out;"/>
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span class="text-3xl font-extrabold text-emeraldDeep">${p.score}</span>
+                    <span class="text-xs text-gray-500 font-semibold">من 100</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="md:col-span-8 space-y-4">
+                <div>
+                  <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                    <span class="text-emeraldDeep">الأداء مقارنةً بحد التأهل (80%) ومتوسط المسابقة (${globalAvg})</span>
+                    <span class="text-goldAntique">${p.score}%</span>
+                  </div>
+                  <div class="relative w-full h-4 bg-ivoryWarm rounded-full border border-sandBorder overflow-hidden">
+                    <div class="h-full rounded-full transition-all duration-700" style="width: ${pct}%; background-color: ${gaugeColor};"></div>
+                    <!-- 80% threshold marker -->
+                    <div class="absolute top-0 bottom-0 w-0.5 bg-emeraldDeep" style="right: 80%;" title="الحد الأدنى 80%"></div>
+                  </div>
+                  <div class="flex justify-between text-[11px] text-gray-500 mt-1">
+                    <span>0%</span>
+                    <span>متوسط المسابقة: ${globalAvg}%</span>
+                    <span class="font-bold text-emeraldDeep">حد التأهل: 80%</span>
+                    <span>100%</span>
+                  </div>
+                </div>
+
+                <!-- Details Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                  <div class="p-3.5 rounded-2xl bg-ivoryWarm border border-sandBorder">
+                    <div class="text-xs text-gray-500">حضور الجلسة</div>
+                    <div class="font-bold text-sm mt-0.5 ${p.attendance === '✓ حضر' ? 'text-emerald-700' : 'text-gray-600'}">${escapeHtml(p.attendance)}</div>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-ivoryWarm border border-sandBorder">
+                    <div class="text-xs text-gray-500">وقت الإرسال</div>
+                    <div class="font-bold text-sm mt-0.5 text-emeraldDeep">${escapeHtml(formatArabicDateTime(p.submittedAt))}</div>
+                  </div>
+                  <div class="sm:col-span-2 p-3.5 rounded-2xl bg-ivoryWarm border border-sandBorder">
+                    <div class="text-xs text-gray-500">السبب / الترتيب بالكلية</div>
+                    <div class="font-bold text-sm mt-0.5 text-emeraldDeep">${escapeHtml(p.reason)}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dynamic College Context Panel -->
+            <div class="rounded-2xl bg-emeraldDeep/5 border border-emeraldDeep/15 p-4 sm:p-5">
+              <div class="text-xs font-bold text-emeraldDeep mb-3">إحصائيات كليتك (${escapeHtml(p.college)})</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                <div class="bg-white rounded-xl p-3 border border-sandBorder">
+                  <div class="text-xl font-extrabold text-emeraldDeep">${collegePeers.length}</div>
+                  <div class="text-[11px] text-gray-500">مشاركو الكلية</div>
+                </div>
+                <div class="bg-white rounded-xl p-3 border border-sandBorder">
+                  <div class="text-xl font-extrabold text-emerald-700">${qualifiedInCollege}</div>
+                  <div class="text-[11px] text-gray-500">المقاعد المتأهلة</div>
+                </div>
+                <div class="bg-white rounded-xl p-3 border border-sandBorder">
+                  <div class="text-xl font-extrabold text-goldAntique">${collegeAvg}</div>
+                  <div class="text-[11px] text-gray-500">متوسط الكلية</div>
+                </div>
+                <div class="bg-white rounded-xl p-3 border border-sandBorder">
+                  <div class="text-xl font-extrabold text-emeraldMid">#${rankInCollege}</div>
+                  <div class="text-[11px] text-gray-500">ترتيبك بالكلية</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2 no-print">
+              <button onclick="window.print()" class="px-5 py-2.5 rounded-xl hero-gradient text-white text-sm font-bold hover:opacity-95 transition flex items-center gap-2 shadow">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                <span>طباعة / حفظ PDF</span>
+              </button>
+              <button onclick="copyResultSummary()" class="px-5 py-2.5 rounded-xl bg-amber-50 border border-goldAntique/60 text-emeraldDeep text-sm font-bold hover:bg-amber-100 transition flex items-center gap-2">
+                <svg class="w-4 h-4 text-goldAntique" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span>نسخ ملخص النتيجة</span>
+              </button>
+              <button onclick="resetPortalSearch()" class="px-5 py-2.5 rounded-xl border border-sandBorder bg-white text-gray-700 text-sm font-bold hover:bg-ivoryWarm transition">
+                بحث جديد
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      container.classList.remove('hidden');
+      if (p.status === '★ متأهل') launchConfetti();
+      container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function copyResultSummary() {
+      if (!selectedParticipant) return;
+      const p = selectedParticipant;
+      const text = `نتيجة مسابقة شروط النهضة — جامعة حمص\nالاسم: ${p.name}\nالرقم التسلسلي: ${p.id}\nالكلية/المعهد: ${p.college}\nالدرجة: ${p.score}/100\nحضور الجلسة: ${p.attendance}\nحالة التأهل: ${p.status}\nالسبب/الترتيب: ${p.reason}`;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ ملخص النتيجة إلى الحافظة');
+      } catch (e) {
+        showToast('تعذّر النسخ التلقائي', 'error');
+      }
+      ta.remove();
+    }
+
+    function resetPortalSearch() {
+      document.getElementById('participantSearchInput').value = '';
+      document.getElementById('searchCollegeFilter').value = '';
+      document.getElementById('searchSuggestions').classList.add('hidden');
+      document.getElementById('searchMatchesArea').classList.add('hidden');
+      document.getElementById('resultCardContainer').classList.add('hidden');
+      document.getElementById('portalEmptyGuide').classList.remove('hidden');
+      document.getElementById('participantSearchInput').focus();
+    }
+
+    // ==================== TAB 2: STATS & HONOR ROLL ====================
+    function renderStats() {
+      const total = participants.length;
+      const qualified = participants.filter(p => p.status === '★ متأهل').length;
+      const waitlist = participants.filter(p => p.status === 'غير متأهل (ترتيب)').length;
+      const excluded = participants.filter(p => p.status === 'مستبعد').length;
+      const attended = participants.filter(p => p.attendance === '✓ حضر').length;
+      const scores = participants.map(p => Number(p.score) || 0).sort((a, b) => a - b);
+      const avg = total ? (scores.reduce((a, b) => a + b, 0) / total).toFixed(1) : 0;
+      const median = total
+        ? (total % 2 === 1 ? scores[Math.floor(total / 2)] : ((scores[total / 2 - 1] + scores[total / 2]) / 2).toFixed(1))
+        : 0;
+      const perfect = scores.filter(s => s === 100).length;
+
+      document.getElementById('kpiTotal').textContent = total;
+      document.getElementById('kpiQualified').textContent = qualified;
+      document.getElementById('kpiAttendance').textContent = total ? Math.round((attended / total) * 100) + '%' : '0%';
+      document.getElementById('kpiAvg').textContent = avg;
+      document.getElementById('kpiMedian').textContent = median;
+      document.getElementById('kpiPerfect').textContent = perfect;
+
+      // Destroy previous charts
+      Object.values(charts).forEach(c => c && c.destroy());
+
+      // Chart 1: Status Doughnut
+      charts.status = new Chart(document.getElementById('chartStatus'), {
+        type: 'doughnut',
+        data: {
+          labels: ['★ متأهل', 'غير متأهل (ترتيب)', 'مستبعد'],
+          datasets: [{
+            data: [qualified, waitlist, excluded],
+            backgroundColor: ['#0D7A5F', '#C9A24B', '#B42318'],
+            borderWidth: 2,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { font: { family: 'Cairo' } } } }
+        }
+      });
+
+      // Chart 2: Score Distribution
+      const buckets = [0, 0, 0, 0, 0]; // 40-59, 60-79, 80-89, 90-99, 100
+      scores.forEach(s => {
+        if (s < 60) buckets[0]++;
+        else if (s < 80) buckets[1]++;
+        else if (s < 90) buckets[2]++;
+        else if (s < 100) buckets[3]++;
+        else buckets[4]++;
+      });
+      charts.scores = new Chart(document.getElementById('chartScores'), {
+        type: 'bar',
+        data: {
+          labels: ['40–59', '60–79', '80–89', '90–99', '100'],
+          datasets: [{
+            label: 'عدد المشاركين',
+            data: buckets,
+            backgroundColor: ['#B42318cc', '#C9A24Bcc', '#146356cc', '#0F5147', '#0B3B36'],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true }, x: { ticks: { font: { family: 'Cairo' } } } }
+        }
+      });
+
+      // Chart 3: Colleges Comparison
+      const colMap = {};
+      participants.forEach(p => {
+        if (!colMap[p.college]) colMap[p.college] = { total: 0, qual: 0 };
+        colMap[p.college].total++;
+        if (p.status === '★ متأهل') colMap[p.college].qual++;
+      });
+      const colEntries = Object.entries(colMap).sort((a, b) => b[1].total - a[1].total).slice(0, 12);
+      charts.colleges = new Chart(document.getElementById('chartColleges'), {
+        type: 'bar',
+        data: {
+          labels: colEntries.map(e => e[0].replace('كلية ', '')),
+          datasets: [
+            { label: 'إجمالي المشاركين', data: colEntries.map(e => e[1].total), backgroundColor: '#0F5147', borderRadius: 4 },
+            { label: 'المتأهلون', data: colEntries.map(e => e[1].qual), backgroundColor: '#C9A24B', borderRadius: 4 }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { font: { family: 'Cairo' } } } },
+          scales: { x: { beginAtZero: true }, y: { ticks: { font: { family: 'Cairo', size: 11 } } } }
+        }
+      });
+
+      // Chart 4: Exclusion Reasons
+      const exMap = {};
+      participants.filter(p => p.status === 'مستبعد').forEach(p => {
+        const r = p.reason || 'أخرى';
+        exMap[r] = (exMap[r] || 0) + 1;
+      });
+      const exEntries = Object.entries(exMap).sort((a, b) => b[1] - a[1]);
+      charts.exclusions = new Chart(document.getElementById('chartExclusions'), {
+        type: 'bar',
+        data: {
+          labels: exEntries.map(e => e[0]),
+          datasets: [{ label: 'العدد', data: exEntries.map(e => e[1]), backgroundColor: '#B42318cc', borderRadius: 6 }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { beginAtZero: true }, y: { ticks: { font: { family: 'Cairo', size: 11 } } } }
+        }
+      });
+
+      renderHonorRoll();
+    }
+
+    function renderHonorRoll() {
+      const q = normalizeText(document.getElementById('honorSearchInput').value);
+      const col = document.getElementById('honorCollegeFilter').value;
+      const quals = participants.filter(p => {
+        if (p.status !== '★ متأهل') return false;
+        if (col && p.college !== col) return false;
+        if (q && !normalizeText(p.name).includes(q)) return false;
+        return true;
+      });
+
+      const grouped = {};
+      quals.forEach(p => {
+        if (!grouped[p.college]) grouped[p.college] = [];
+        grouped[p.college].push(p);
+      });
+
+      const container = document.getElementById('honorRollContainer');
+      const keys = Object.keys(grouped).sort((a, b) => a.localeCompare(b, 'ar'));
+      if (!keys.length) {
+        container.innerHTML = `<div class="col-span-full text-center text-gray-500 py-8 text-sm">لا توجد نتائج مطابقة في لوحة الشرف.</div>`;
+        return;
+      }
+
+      container.innerHTML = keys.map(college => {
+        const list = grouped[college].sort((a, b) => {
+          if (b.score !== a.score) return b.score - a.score;
+          return (b.attendance === '✓ حضر' ? 1 : 0) - (a.attendance === '✓ حضر' ? 1 : 0);
+        });
+        return `
+          <div class="rounded-2xl border border-sandBorder bg-ivoryWarm/40 p-4 space-y-2.5">
+            <h4 class="font-bold text-sm text-emeraldDeep border-b border-sandBorder pb-2">${escapeHtml(college)}</h4>
+            ${list.map((p, idx) => {
+              const rankBadge = idx === 0
+                ? 'bg-amber-100 text-amber-800 border-amber-300'
+                : idx === 1
+                ? 'bg-gray-100 text-gray-700 border-gray-300'
+                : 'bg-orange-50 text-orange-800 border-orange-200';
+              return `
+                <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-sandBorder/70">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold border shrink-0 ${rankBadge}">المركز ${idx + 1}</span>
+                    <span class="font-semibold text-xs sm:text-sm text-emeraldDeep truncate">${escapeHtml(p.name)}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0 text-xs font-bold">
+                    <span class="text-emerald-700">${p.score}</span>
+                    <span title="${escapeHtml(p.attendance)}" class="${p.attendance === '✓ حضر' ? 'text-emerald-600' : 'text-gray-300'}">✓</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== TAB 3: ADMIN PORTAL ====================
+    function togglePasswordVisibility(id) {
+      const inp = document.getElementById(id);
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function renderAdminView() {
+      const isLogged = Boolean(adminUser);
+      document.getElementById('adminLoginView').classList.toggle('hidden', isLogged);
+      document.getElementById('adminDashboardView').classList.toggle('hidden', !isLogged);
+      if (isLogged) {
+        document.getElementById('adminCurrentUser').textContent = adminUser;
+        document.getElementById('syncStatusPill').textContent = isFirebaseConnected ? 'متصل بالسحابة (Firebase)' : 'حفظ محلي';
+        renderAdminTable();
+        renderAuditLog();
+        loadSettingsInputs();
+      }
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('adminUserInput').value.trim().toLowerCase();
+      const pass = document.getElementById('adminPassInput').value;
+      const errEl = document.getElementById('adminLoginError');
+
+      const validUsers = ['admin@nahda.edu', 'admin'];
+      const storedHash = await getStoredAdminHash();
+      const enteredHash = await sha256(STATIC_SALT + pass);
+
+      if (validUsers.includes(user) && enteredHash === storedHash) {
+        adminUser = user;
+        sessionStorage.setItem(STORAGE_KEYS.session, adminUser);
+        errEl.classList.add('hidden');
+        document.getElementById('adminPassInput').value = '';
+        showToast('تم تسجيل الدخول إلى بوابة الإدارة بنجاح');
+        renderAdminView();
+      } else {
+        errEl.textContent = 'بيانات الدخول غير صحيحة. يرجى التأكد من اسم المستخدم وكلمة المرور.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function handleAdminLogout() {
+      adminUser = null;
+      sessionStorage.removeItem(STORAGE_KEYS.session);
+      showToast('تم تسجيل الخروج');
+      renderAdminView();
+    }
+
+    function switchAdminSubTab(sub) {
+      ['results', 'io', 'audit', 'settings'].forEach(s => {
+        document.getElementById(`adminSub-${s}`).classList.toggle('hidden', s !== sub);
+        const btn = document.getElementById(`adminSubBtn-${s}`);
+        if (s === sub) {
+          btn.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-emeraldDeep text-white';
+        } else {
+          btn.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-sandBorder text-emeraldDeep hover:bg-ivoryWarm';
+        }
+      });
+    }
+
+    function resetAdminFilters() {
+      document.getElementById('adminFilterSearch').value = '';
+      document.getElementById('adminFilterStatus').value = '';
+      document.getElementById('adminFilterAttendance').value = '';
+      document.getElementById('adminFilterCollege').value = '';
+      document.getElementById('adminFilterGender').value = '';
+      adminPage = 1;
+      renderAdminTable();
+    }
+
+    function sortAdminTable(col) {
+      if (adminSort.col === col) adminSort.asc = !adminSort.asc;
+      else { adminSort.col = col; adminSort.asc = true; }
+      renderAdminTable();
+    }
+
+    function renderAdminTable() {
+      document.getElementById('adminKpiTotal').textContent = participants.length;
+      document.getElementById('adminKpiQualified').textContent = participants.filter(p => p.status === '★ متأهل').length;
+      document.getElementById('adminKpiWaitlist').textContent = participants.filter(p => p.status === 'غير متأهل (ترتيب)').length;
+      document.getElementById('adminKpiExcluded').textContent = participants.filter(p => p.status === 'مستبعد').length;
+
+      const q = normalizeText(document.getElementById('adminFilterSearch').value);
+      const st = document.getElementById('adminFilterStatus').value;
+      const att = document.getElementById('adminFilterAttendance').value;
+      const col = document.getElementById('adminFilterCollege').value;
+      const gen = document.getElementById('adminFilterGender').value;
+
+      let filtered = participants.filter(p => {
+        if (st && p.status !== st) return false;
+        if (att && p.attendance !== att) return false;
+        if (col && p.college !== col) return false;
+        if (gen && p.gender !== gen) return false;
+        if (q) {
+          const hay = normalizeText(`${p.id} ${p.name} ${p.college} ${p.reason}`);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        let va = a[adminSort.col];
+        let vb = b[adminSort.col];
+        if (adminSort.col === 'id' || adminSort.col === 'score') {
+          va = Number(va) || 0;
+          vb = Number(vb) || 0;
+          return adminSort.asc ? va - vb : vb - va;
+        }
+        return adminSort.asc
+          ? String(va ?? '').localeCompare(String(vb ?? ''), 'ar')
+          : String(vb ?? '').localeCompare(String(va ?? ''), 'ar');
+      });
+
+      const pageSize = Number(document.getElementById('adminPageSize').value) || 25;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      if (adminPage > totalPages) adminPage = totalPages;
+      const start = (adminPage - 1) * pageSize;
+      const pageRows = filtered.slice(start, start + pageSize);
+
+      document.getElementById('adminTableCount').textContent = `عرض ${pageRows.length} من أصل ${filtered.length} مشارك`;
+
+      document.getElementById('adminTableBody').innerHTML = pageRows.map(p => `
+        <tr class="hover:bg-ivoryWarm/60 transition">
+          <td class="p-3 font-bold text-gray-600">${p.id}</td>
+          <td class="p-3 font-bold text-emeraldDeep whitespace-nowrap">${escapeHtml(p.name)}</td>
+          <td class="p-3 text-xs">${escapeHtml(p.gender)}</td>
+          <td class="p-3 text-xs max-w-[180px] truncate" title="${escapeHtml(p.college)}">${escapeHtml(p.college)}</td>
+          <td class="p-3 font-extrabold text-emeraldDeep">${p.score}</td>
+          <td class="p-3 whitespace-nowrap">
+            <button onclick="toggleAttendance(${p.id})" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${p.attendance === '✓ حضر' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-gray-50 text-gray-600 border-gray-200'}">
+              ${escapeHtml(p.attendance)}
+            </button>
+          </td>
+          <td class="p-3 text-xs text-gray-500 whitespace-nowrap">${escapeHtml(p.submittedAt)}</td>
+          <td class="p-3 whitespace-nowrap">${statusBadgeHtml(p.status)}</td>
+          <td class="p-3 text-xs text-gray-600 max-w-[220px] truncate" title="${escapeHtml(p.reason)}">${escapeHtml(p.reason)}</td>
+          <td class="p-3 whitespace-nowrap text-center">
+            <button onclick="openParticipantModal(${p.id})" class="px-2 py-1 text-xs font-bold text-emeraldDeep hover:bg-emeraldDeep/10 rounded-lg">تعديل</button>
+            <button onclick="confirmDeleteParticipant(${p.id})" class="px-2 py-1 text-xs font-bold text-red-700 hover:bg-red-50 rounded-lg">حذف</button>
+          </td>
+        </tr>
+      `).join('');
+
+      // Pagination buttons
+      const pag = document.getElementById('adminPaginationBtns');
+      pag.innerHTML = '';
+      if (totalPages > 1) {
+        for (let i = 1; i <= totalPages; i++) {
+          const btn = document.createElement('button');
+          btn.textContent = i;
+          btn.className = `w-7 h-7 rounded-lg text-xs font-bold transition ${i === adminPage ? 'bg-emeraldDeep text-white' : 'bg-white border border-sandBorder text-gray-700 hover:bg-ivoryWarm'}`;
+          btn.onclick = () => { adminPage = i; renderAdminTable(); };
+          pag.appendChild(btn);
+        }
+      }
+    }
+
+    function toggleAttendance(id) {
+      const p = participants.find(x => x.id === id);
+      if (!p) return;
+      const oldAtt = p.attendance;
+      p.attendance = oldAtt === '✓ حضر' ? 'لم يحضر' : '✓ حضر';
+      addAudit('تغيير الحضور', `${p.name} (#${p.id})`, `${oldAtt} → ${p.attendance}`);
+      saveLocalState();
+      renderAdminTable();
+      showToast('تم تحديث حالة الحضور');
+    }
+
+    function openParticipantModal(id) {
+      const isEdit = id !== null;
+      const p = isEdit
+        ? participants.find(x => x.id === id)
+        : {
+            id: participants.length ? Math.max(...participants.map(x => Number(x.id) || 0)) + 1 : 1,
+            name: '',
+            gender: 'أنثى',
+            college: '',
+            score: 80,
+            attendance: '✓ حضر',
+            submittedAt: new Date().toISOString().slice(0, 19).replace('T', ' '),
+            status: 'غير متأهل (ترتيب)',
+            reason: ''
+          };
+      const colleges = getUniqueColleges();
+      openModal(`
+        <div class="p-6">
+          <div class="flex items-center justify-between border-b border-sandBorder pb-3 mb-4">
+            <h3 class="font-bold text-lg text-emeraldDeep">${isEdit ? 'تعديل بيانات مشارك #' + p.id : 'إضافة مشارك جديد'}</h3>
+            <button onclick="closeModal()" class="text-gray-400 hover:text-gray-700 text-xl font-bold">&times;</button>
+          </div>
+          <form onsubmit="saveParticipantForm(event, ${isEdit ? p.id : 'null'})" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">الرقم التسلسلي</label>
+              <input id="mId" type="number" required value="${p.id}" ${isEdit ? 'readonly class="w-full px-3 py-2 rounded-xl border border-sandBorder bg-gray-100"' : 'class="w-full px-3 py-2 rounded-xl border border-sandBorder bg-ivoryWarm/60"'} />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">الاسم الثلاثي</label>
+              <input id="mName" type="text" required value="${escapeHtml(p.name)}" class="w-full px-3 py-2 rounded-xl border border-sandBorder bg-ivoryWarm/60" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">الجنس</label>
+              <select id="mGender" class="w-full px-3 py-2 rounded-xl border border-sandBorder bg-ivoryWarm/60">
+                <option value="أنثى" ${p.gender === 'أنثى' ? 'selected' : ''}>أنثى</option>
+                <option value="ذكر" ${p.gender === 'ذكر' ? 'selected' : ''}>ذكر</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">الكلية / المعهد</label>
+              <input id="mCollege" list="collegeDatalist" required value="${escapeHtml(p.college)}" class="w-full px-3 py-2 rounded-xl border border-sandBorder bg-ivoryWarm/60" />
+              <datalist id="collegeDatalist">${colleges.map(c => `<option value="${escapeHtml(c)}">`).join('')}</datalist>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">النتيجة (0 - 100)</label>
+              <input id="mScore" type="number" min="0" max="100" required value="${p.score}" class="w-full px-3 py-2 rounded-xl border border-sandBorder bg-ivoryWarm/60" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">حضور الجلسة</label>
+              <select id="mAttendance" class="w-full px-3 py-2 rounded-xl border border-sandBorder bg-ivoryWarm/60">
+                <option value="✓ حضر" ${p.attendance === '✓ حضر' ? 'selected' : ''}>✓ حضر</option>
+                <option value="لم يحضر" ${p.attendance === 'لم يحضر' ? 'selected' : ''}>لم يحضر</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">وقت الإرسال</label>
+              <input id="mSubmittedAt" type="text" value="${escapeHtml(p.submittedAt)}" class="w-full px-3 py-2 rounded-xl border border-sandBorder bg-ivoryWarm/60" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">حالة التأهل</label>
+              <select id="mStatus" class="w-full px-3 py-2 rounded-xl border border-sandBorder bg-ivoryWarm/60">
+                <option value="★ متأهل" ${p.status === '★ متأهل' ? 'selected' : ''}>★ متأهل</option>
+                <option value="غير متأهل (ترتيب)" ${p.status === 'غير متأهل (ترتيب)' ? 'selected' : ''}>غير متأهل (ترتيب)</option>
+                <option value="مستبعد" ${p.status === 'مستبعد' ? 'selected' : ''}>مستبعد</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-gray-600 mb-1">السبب / الترتيب بالكلية</label>
+              <input id="mReason" type="text" value="${escapeHtml(p.reason)}" class="w-full px-3 py-2 rounded-xl border border-sandBorder bg-ivoryWarm/60" />
+            </div>
+            <div class="sm:col-span-2 flex justify-end gap-2 pt-3 border-t border-sandBorder">
+              <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-sandBorder text-gray-700 font-bold">إلغاء</button>
+              <button type="submit" class="px-5 py-2 rounded-xl hero-gradient text-white font-bold">حفظ البيانات</button>
+            </div>
+          </form>
+        </div>
+      `);
+    }
+
+    function saveParticipantForm(e, editId) {
+      e.preventDefault();
+      const record = {
+        id: Number(document.getElementById('mId').value),
+        name: document.getElementById('mName').value.trim(),
+        gender: document.getElementById('mGender').value,
+        college: document.getElementById('mCollege').value.trim(),
+        score: Number(document.getElementById('mScore').value),
+        attendance: document.getElementById('mAttendance').value,
+        submittedAt: document.getElementById('mSubmittedAt').value.trim(),
+        status: document.getElementById('mStatus').value,
+        reason: document.getElementById('mReason').value.trim()
+      };
+      if (editId !== null) {
+        const idx = participants.findIndex(x => x.id === editId);
+        if (idx > -1) {
+          const old = participants[idx];
+          participants[idx] = record;
+          addAudit('تعديل', `${record.name} (#${record.id})`, `الدرجة: ${old.score}→${record.score} | الحالة: ${old.status}→${record.status}`);
+        }
+      } else {
+        if (participants.some(x => x.id === record.id)) {
+          showToast('الرقم التسلسلي مستخدم بالفعل', 'error');
+          return;
+        }
+        participants.push(record);
+        addAudit('إضافة', `${record.name} (#${record.id})`, `كلية: ${record.college} | الدرجة: ${record.score}`);
+      }
+      saveLocalState();
+      populateCollegeDropdowns();
+      updateHeroCounters();
+      renderAdminTable();
+      closeModal();
+      showToast('تم حفظ بيانات المشارك بنجاح');
+    }
+
+    function confirmDeleteParticipant(id) {
+      const p = participants.find(x => x.id === id);
+      if (!p) return;
+      openModal(`
+        <div class="p-6 text-center space-y-4">
+          <h3 class="font-bold text-lg text-red-700">تأكيد حذف مشارك</h3>
+          <p class="text-sm text-gray-600">هل أنت متأكد من حذف المشارك <strong>${escapeHtml(p.name)}</strong> (#${p.id}) نهائياً؟</p>
+          <div class="flex justify-center gap-3 pt-2">
+            <button onclick="closeModal()" class="px-5 py-2 rounded-xl border border-sandBorder font-bold text-sm">إلغاء</button>
+            <button onclick="deleteParticipant(${p.id})" class="px-5 py-2 rounded-xl bg-red-700 text-white font-bold text-sm hover:bg-red-800">نعم، احذف</button>
+          </div>
+        </div>
+      `, 'max-w-md');
+    }
+
+    function deleteParticipant(id) {
+      const idx = participants.findIndex(x => x.id === id);
+      if (idx > -1) {
+        const removed = participants.splice(idx, 1)[0];
+        addAudit('حذف', `${removed.name} (#${removed.id})`, removed.college);
+        saveLocalState();
+        populateCollegeDropdowns();
+        updateHeroCounters();
+        renderAdminTable();
+        showToast('تم حذف المشارك');
+      }
+      closeModal();
+    }
+
+    // ==================== AUTO-RECALCULATE QUALIFICATION ====================
+    let pendingRecalcResults = null;
+    function openRecalculateModal() {
+      pendingRecalcResults = null;
+      openModal(`
+        <div class="p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-sandBorder pb-3">
+            <h3 class="font-bold text-lg text-emeraldDeep">إعادة احتساب التأهل تلقائياً</h3>
+            <button onclick="closeModal()" class="text-gray-400 hover:text-gray-700 text-xl font-bold">&times;</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">الحد الأدنى للدرجة</label>
+              <input id="rcMinScore" type="number" value="80" class="w-full px-3 py-2 rounded-xl border border-sandBorder bg-ivoryWarm/60" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">عدد المقاعد لكل كلية/معهد</label>
+              <input id="rcSeats" type="number" value="3" class="w-full px-3 py-2 rounded-xl border border-sandBorder bg-ivoryWarm/60" />
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs text-gray-700 bg-ivoryWarm p-3 rounded-xl border border-sandBorder">
+            <input id="rcKeepManual" type="checkbox" checked class="accent-emeraldDeep w-4 h-4" />
+            <span>الحفاظ على حالات الاستبعاد اليدوية (مثل: لم يقرأ الكتاب كاملاً، خارج جامعة حمص)</span>
+          </label>
+          <button onclick="previewRecalculation()" class="w-full py-2.5 rounded-xl bg-amber-50 border border-goldAntique text-emeraldDeep font-bold text-sm hover:bg-amber-100">
+            معاينة التغييرات قبل التطبيق
+          </button>
+          <div id="rcPreviewArea" class="hidden space-y-3"></div>
+        </div>
+      `, 'max-w-3xl');
+    }
+
+    function previewRecalculation() {
+      const minScore = Number(document.getElementById('rcMinScore').value) || 80;
+      const seats = Number(document.getElementById('rcSeats').value) || 3;
+      const keepManual = document.getElementById('rcKeepManual').checked;
+
+      const updated = participants.map(p => ({ ...p }));
+      const eligibleByCollege = {};
+
+      updated.forEach(p => {
+        const isManualExclude = keepManual && p.status === 'مستبعد' && p.reason && !p.reason.includes('الحد الأدنى');
+        if (isManualExclude) return;
+        if (Number(p.score) < minScore) {
+          p.status = 'مستبعد';
+          p.reason = `الدرجة أقل من الحد الأدنى (${minScore}%)`;
+          return;
+        }
+        if (!eligibleByCollege[p.college]) eligibleByCollege[p.college] = [];
+        eligibleByCollege[p.college].push(p);
+      });
+
+      Object.entries(eligibleByCollege).forEach(([college, list]) => {
+        list.sort((a, b) => {
+          if (b.score !== a.score) return b.score - a.score;
+          const aAtt = a.attendance === '✓ حضر' ? 1 : 0;
+          const bAtt = b.attendance === '✓ حضر' ? 1 : 0;
+          if (bAtt !== aAtt) return bAtt - aAtt;
+          return String(a.submittedAt).localeCompare(String(b.submittedAt));
+        });
+        list.forEach((p, idx) => {
+          if (idx < seats) {
+            p.status = '★ متأهل';
+            p.reason = `المركز ${idx + 1} في ${college}`;
+          } else {
+            p.status = 'غير متأهل (ترتيب)';
+            p.reason = `مستوفٍ للشروط لكن خارج أعلى ${seats} مقاعد في الكلية (بعد كسر التعادل)`;
+          }
+        });
+      });
+
+      const diffs = [];
+      for (let i = 0; i < participants.length; i++) {
+        const oldP = participants[i];
+        const newP = updated[i];
+        if (oldP.status !== newP.status || oldP.reason !== newP.reason) {
+          diffs.push({ oldP, newP });
+        }
+      }
+
+      pendingRecalcResults = updated;
+      const area = document.getElementById('rcPreviewArea');
+      if (!diffs.length) {
+        area.innerHTML = `<div class="p-4 rounded-xl bg-emerald-50 text-emerald-800 text-sm font-bold text-center">لا توجد أي تغييرات — النتائج الحالية مطابقة تماماً للمعايير.</div>`;
+      } else {
+        area.innerHTML = `
+          <div class="text-xs font-bold text-emeraldDeep">سيتم تحديث (${diffs.length}) سجل:</div>
+          <div class="max-h-60 overflow-y-auto border border-sandBorder rounded-xl divide-y divide-sandBorder/60 text-xs">
+            ${diffs.map(d => `
+              <div class="p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <span class="font-bold text-emeraldDeep">${escapeHtml(d.oldP.name)}</span>
+                <span class="text-gray-600">${escapeHtml(d.oldP.status)} ← <strong class="text-emerald-700">${escapeHtml(d.newP.status)}</strong></span>
+              </div>
+            `).join('')}
+          </div>
+          <button onclick="applyRecalculation()" class="w-full py-2.5 rounded-xl hero-gradient text-white font-bold text-sm">تطبيق التغييرات الآن</button>
+        `;
+      }
+      area.classList.remove('hidden');
+    }
+
+    function applyRecalculation() {
+      if (!pendingRecalcResults) return;
+      participants = pendingRecalcResults;
+      addAudit('إعادة احتساب التأهل', 'جميع المشاركين', 'تم تطبيق معايير التأهل الجديدة');
+      saveLocalState();
+      updateHeroCounters();
+      renderAdminTable();
+      closeModal();
+      showToast('تم إعادة احتساب التأهل بنجاح');
+    }
+
+    // ==================== IMPORT / EXPORT ====================
+    function exportRowsArray() {
+      return participants.map(p => ({
+        'م': p.id,
+        'الاسم الثلاثي': p.name,
+        'الجنس': p.gender,
+        'الكلية / المعهد': p.college,
+        'النتيجة': p.score,
+        'حضور الجلسة': p.attendance,
+        'وقت الإرسال': p.submittedAt,
+        'حالة التأهل': p.status,
+        'السبب / الترتيب بالكلية': p.reason
+      }));
+    }
+
+    function exportXLSX() {
+      const ws = XLSX.utils.json_to_sheet(exportRowsArray());
+      ws['!views'] = [{ rightToLeft: true }];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'النتائج النهائية');
+      XLSX.writeFile(wb, 'النتائج_النهائية_شروط_النهضة.xlsx');
+      showToast('تم تصدير ملف Excel بنجاح');
+    }
+
+    function exportCSV() {
+      const ws = XLSX.utils.json_to_sheet(exportRowsArray());
+      const csv = '\uFEFF' + XLSX.utils.sheet_to_csv(ws);
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'النتائج_النهائية_شروط_النهضة.csv';
+      a.click();
+      showToast('تم تصدير ملف CSV بنجاح');
+    }
+
+    function exportJSON() {
+      const payload = JSON.stringify({ participants, settings, exportedAt: new Date().toISOString() }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'نسخة_احتياطية_شروط_النهضة.json';
+      a.click();
+      showToast('تم تنزيل النسخة الاحتياطية JSON');
+    }
+
+    let importedRowsTemp = null;
+    function handleImportFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const wb = XLSX.read(ev.target.result, { type: 'array' });
+          const sheet = wb.Sheets[wb.SheetNames[0]];
+          const json = XLSX.utils.sheet_to_json(sheet);
+          importedRowsTemp = json.map((row, idx) => ({
+            id: Number(row['م'] ?? row['id'] ?? (idx + 1)),
+            name: String(row['الاسم الثلاثي'] ?? row['name'] ?? '').trim(),
+            gender: String(row['الجنس'] ?? row['gender'] ?? 'أنثى').trim(),
+            college: String(row['الكلية / المعهد'] ?? row['college'] ?? '').trim(),
+            score: Number(row['النتيجة'] ?? row['score'] ?? 0),
+            attendance: String(row['حضور الجلسة'] ?? row['attendance'] ?? 'لم يحضر').trim(),
+            submittedAt: String(row['وقت الإرسال'] ?? row['submittedAt'] ?? '').trim(),
+            status: String(row['حالة التأهل'] ?? row['status'] ?? 'غير متأهل (ترتيب)').trim(),
+            reason: String(row['السبب / الترتيب بالكلية'] ?? row['reason'] ?? '').trim()
+          })).filter(r => r.name);
+
+          const area = document.getElementById('importPreviewArea');
+          area.innerHTML = `
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+              تم قراءة (${importedRowsTemp.length}) سجل جاهز للاستيراد.
+            </div>
+            <div class="flex gap-2">
+              <button onclick="applyImport('replace')" class="flex-1 py-2 rounded-xl hero-gradient text-white text-xs font-bold">استبدال البيانات الحالية</button>
+              <button onclick="applyImport('merge')" class="flex-1 py-2 rounded-xl bg-amber-50 border border-goldAntique text-emeraldDeep text-xs font-bold">دمج وإضافة</button>
+            </div>
+          `;
+          area.classList.remove('hidden');
+        } catch (err) {
+          showToast('تعذّر قراءة الملف، تأكد من صيغته', 'error');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function applyImport(mode) {
+      if (!importedRowsTemp) return;
+      if (mode === 'replace') {
+        participants = importedRowsTemp;
+      } else {
+        let maxId = participants.length ? Math.max(...participants.map(x => Number(x.id) || 0)) : 0;
+        importedRowsTemp.forEach(r => {
+          r.id = ++maxId;
+          participants.push(r);
+        });
+      }
+      addAudit('استيراد', `ملف خارجي (${mode})`, `${importedRowsTemp.length} سجل`);
+      saveLocalState();
+      populateCollegeDropdowns();
+      updateHeroCounters();
+      renderAdminTable();
+      document.getElementById('importPreviewArea').classList.add('hidden');
+      showToast('تم استيراد البيانات بنجاح');
+    }
+
+    function confirmRestoreInitial() {
+      openModal(`
+        <div class="p-6 text-center space-y-4">
+          <h3 class="font-bold text-lg text-red-700">تأكيد استعادة البيانات الأصلية</h3>
+          <p class="text-sm text-gray-600">سيتم حذف أي تعديلات حالية واستعادة السجلات الأصلية المعتمدة (171 مشارك). هل أنت متأكد؟</p>
+          <div class="flex justify-center gap-3 pt-2">
+            <button onclick="closeModal()" class="px-5 py-2 rounded-xl border border-sandBorder font-bold text-sm">إلغاء</button>
+            <button onclick="restoreInitialData()" class="px-5 py-2 rounded-xl bg-red-700 text-white font-bold text-sm">نعم، استعادة</button>
+          </div>
+        </div>
+      `, 'max-w-md');
+    }
+
+    function restoreInitialData() {
+      participants = JSON.parse(JSON.stringify(INITIAL_PARTICIPANTS));
+      addAudit('استعادة', 'البيانات الأصلية', 'تمت استعادة 171 سجل أصلي');
+      saveLocalState();
+      populateCollegeDropdowns();
+      updateHeroCounters();
+      renderAdminTable();
+      closeModal();
+      showToast('تمت استعادة البيانات الأصلية بنجاح');
+    }
+
+    // ==================== AUDIT LOG ====================
+    function renderAuditLog() {
+      const q = normalizeText(document.getElementById('auditSearchInput')?.value || '');
+      const list = auditLogs.filter(a => {
+        if (!q) return true;
+        return normalizeText(`${a.action} ${a.target} ${a.details} ${a.admin}`).includes(q);
+      });
+      const tbody = document.getElementById('auditTableBody');
+      if (!tbody) return;
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-gray-400">لا توجد سجلات تعديل بعد</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(a => `
+        <tr class="hover:bg-ivoryWarm/50">
+          <td class="p-3 whitespace-nowrap text-gray-500">${escapeHtml(a.time)}</td>
+          <td class="p-3 font-bold text-emeraldDeep whitespace-nowrap">${escapeHtml(a.action)}</td>
+          <td class="p-3 text-gray-600">${escapeHtml(a.admin)}</td>
+          <td class="p-3 font-semibold">${escapeHtml(a.target)}</td>
+          <td class="p-3 text-gray-600">${escapeHtml(a.details)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function confirmClearAudit() {
+      openModal(`
+        <div class="p-6 text-center space-y-4">
+          <h3 class="font-bold text-lg text-red-700">مسح سجل التعديلات</h3>
+          <p class="text-sm text-gray-600">هل أنت متأكد من مسح كافة سجلات التعديل؟</p>
+          <div class="flex justify-center gap-3">
+            <button onclick="closeModal()" class="px-5 py-2 rounded-xl border border-sandBorder font-bold text-sm">إلغاء</button>
+            <button onclick="auditLogs=[]; saveLocalState(); renderAuditLog(); closeModal(); showToast('تم مسح السجل');" class="px-5 py-2 rounded-xl bg-red-700 text-white font-bold text-sm">مسح</button>
+          </div>
+        </div>
+      `, 'max-w-md');
+    }
+
+    // ==================== SETTINGS ====================
+    function loadSettingsInputs() {
+      document.getElementById('settingAnnouncementEnabled').checked = Boolean(settings.announcementEnabled);
+      document.getElementById('settingAnnouncementText').value = settings.announcementText || '';
+      document.getElementById('settingCompTitle').value = settings.title || '';
+      document.getElementById('settingCompSubtitle').value = settings.subtitle || '';
+    }
+
+    function saveGeneralSettings() {
+      settings.announcementEnabled = document.getElementById('settingAnnouncementEnabled').checked;
+      settings.announcementText = document.getElementById('settingAnnouncementText').value.trim();
+      settings.title = document.getElementById('settingCompTitle').value.trim() || 'مسابقة شروط النهضة';
+      settings.subtitle = document.getElementById('settingCompSubtitle').value.trim() || 'بوابة النتائج الرسمية — جامعة حمص';
+      addAudit('تحديث إعدادات', 'إعدادات البوابة', settings.announcementEnabled ? 'تم تفعيل الإعلان' : 'تم حفظ الإعدادات');
+      saveLocalState();
+      applySettingsToUI();
+      showToast('تم حفظ الإعدادات بنجاح');
+    }
+
+    async function handleChangePassword() {
+      const oldP = document.getElementById('settingOldPass').value;
+      const newP = document.getElementById('settingNewPass').value;
+      const confP = document.getElementById('settingConfirmPass').value;
+      if (!oldP || !newP || !confP) {
+        showToast('يرجى تعبئة جميع حقول كلمة المرور', 'warning');
+        return;
+      }
+      if (newP.length < 8) {
+        showToast('كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل', 'error');
+        return;
+      }
+      if (newP !== confP) {
+        showToast('تأكيد كلمة المرور غير مطابق', 'error');
+        return;
+      }
+      const storedHash = await getStoredAdminHash();
+      const oldHash = await sha256(STATIC_SALT + oldP);
+      if (oldHash !== storedHash) {
+        showToast('كلمة المرور الحالية غير صحيحة', 'error');
+        return;
+      }
+      const newHash = await sha256(STATIC_SALT + newP);
+      localStorage.setItem(STORAGE_KEYS.authHash, newHash);
+      document.getElementById('settingOldPass').value = '';
+      document.getElementById('settingNewPass').value = '';
+      document.getElementById('settingConfirmPass').value = '';
+      addAudit('تغيير كلمة المرور', 'حساب الإدارة', 'تم تحديث كلمة المرور بنجاح');
+      showToast('تم تحديث كلمة المرور بنجاح');
+    }
+
+    // Close search suggestions on outside click
+    document.addEventListener('click', e => {
+      const box = document.getElementById('searchSuggestions');
+      const inp = document.getElementById('participantSearchInput');
+      if (box && inp && !box.contains(e.target) && e.target !== inp) {
+        box.classList.add('hidden');
+      }
+    });
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLocalState();
+      applySettingsToUI();
+      populateCollegeDropdowns();
+      updateHeroCounters();
+    });
+  </script>
+</body>
+</html>
